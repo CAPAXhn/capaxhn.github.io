@@ -15,10 +15,10 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <style>
-:root{--bg:#f6f8f7}
-@media(prefers-color-scheme:dark){:root{--bg:#0f1412}}
-html,body{margin:0;height:100%;background:var(--bg);overflow:hidden;overscroll-behavior:none}
-#app{position:fixed;inset:0;width:100%;height:100%;border:0;background:var(--bg)}
+:root{--bg:#f6f8f7;--borde:#ffffff}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1412;--borde:#18201c}}
+html,body{margin:0;height:100%;background:linear-gradient(var(--arriba,var(--borde)) 0 50%,var(--abajo,var(--borde)) 50% 100%);overflow:hidden;overscroll-behavior:none}
+#app{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);bottom:env(safe-area-inset-bottom,0px);width:100%;height:auto;border:0;background:var(--bg)}
 #sp{position:fixed;top:0;left:0;width:100%;height:100vh;height:100svh;z-index:2;background:var(--bg);display:flex;align-items:center;justify-content:center;padding-bottom:4svh;box-sizing:border-box;transition:background-color .35s ease .55s,opacity .35s ease .55s,visibility 0s linear .9s}
 #sp.fuera{opacity:0;visibility:hidden;background-color:transparent}
 #sp.solo{transition:opacity .45s ease,visibility 0s linear .45s}
@@ -60,6 +60,7 @@ html,body{margin:0;height:100%;background:var(--bg);overflow:hidden;overscroll-b
   var termino=false,listo=false,hecho=false,destino=undefined,cargo=false;
   function quitar(rect){if(hecho)return;hecho=true;lg.classList.remove('pulso');
     if(rect&&rect.w>10){
+      var fr=app.getBoundingClientRect();rect={x:rect.x+fr.left,y:rect.y+fr.top,w:rect.w,h:rect.h};
       var b=lg.getBoundingClientRect(),k=b.width/960,px=b.left+5*k,py=b.top+15*k,sc=(rect.w/949)/k;
       var tx=rect.x-b.left-sc*(px-b.left),ty=rect.y-b.top-sc*(py-b.top);
       lg.classList.add('vuela');lg.style.transform='translate('+tx+'px,'+ty+'px) scale('+sc+')';
@@ -67,7 +68,8 @@ html,body{margin:0;height:100%;background:var(--bg);overflow:hidden;overscroll-b
     }else{lg.classList.add('sale');sp.className='solo fuera'}
     setTimeout(function(){sp.remove()},1200)}
   function revisar(){if(!termino)return;if(listo)quitar(destino);else lg.classList.add('pulso')}
-  window.addEventListener('message',function(e){var d=e.data;if(d&&d.capax==='listo'){listo=true;destino=d.logo;revisar()}});
+  window.addEventListener('message',function(e){var d=e.data;if(d&&d.capax==='listo'){listo=true;destino=d.logo;revisar()}
+    if(d&&d.capax==='fondo'&&/^(#|rgb)/.test(String(d.top||''))){document.documentElement.style.setProperty('--arriba',d.top);document.documentElement.style.setProperty('--abajo',d.bottom||d.top)}});
   app.addEventListener('load',function(){cargo=true;setTimeout(function(){if(!listo){listo=true;destino=null;revisar()}},8000)});
   setTimeout(function(){termino=true;revisar()},2500);
   setTimeout(function(){quitar(null)},20000);
