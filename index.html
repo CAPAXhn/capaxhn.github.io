@@ -3,12 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
 <title>CAPAX</title>
-<!-- cascara v5 · 02-12-2026 -->
+<!-- cascara v8 · 02-12-2026 · base a0be9bb + barra de estado default -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="CAPAX">
 <meta name="theme-color" content="#0f1412" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f6f8f7" media="(prefers-color-scheme: light)">
@@ -17,13 +16,10 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <style>
-:root{--bg:#f6f8f7;--borde:#ffffff;color-scheme:light dark}
-@media(prefers-color-scheme:dark){:root{--bg:#0f1412;--borde:#18201c}}
-html,body{margin:0;height:100%;background-color:var(--borde);overflow:hidden;overscroll-behavior:none}
-#ta,#tb{position:fixed;left:0;right:0;z-index:1;background-color:var(--borde)}
-#ta{top:0;height:env(safe-area-inset-top,0px)}
-#tb{bottom:0;height:env(safe-area-inset-bottom,0px)}
-#app{position:fixed;left:0;top:env(safe-area-inset-top,0px);width:100%;height:calc(100% - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) + 200px);border:0;background:var(--bg)}
+:root{--bg:#f6f8f7}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1412}}
+html,body{margin:0;height:100%;background:var(--bg);overflow:hidden;overscroll-behavior:none}
+#app{position:fixed;inset:0;width:100%;height:100%;border:0;background:var(--bg)}
 #sp{position:fixed;top:0;left:0;width:100%;height:100vh;height:100svh;z-index:2;background:var(--bg);display:flex;align-items:center;justify-content:center;padding-bottom:4svh;box-sizing:border-box;transition:background-color .35s ease .55s,opacity .35s ease .55s,visibility 0s linear .9s}
 #sp.fuera{opacity:0;visibility:hidden;background-color:transparent}
 #sp.solo{transition:opacity .45s ease,visibility 0s linear .45s}
@@ -46,7 +42,6 @@ html,body{margin:0;height:100%;background-color:var(--borde);overflow:hidden;ove
 </style>
 </head>
 <body>
-<div id="ta"></div><div id="tb"></div>
 <div id="sp" aria-hidden="true">
 <svg id="lg" class="go" viewBox="185 380 960 210" role="img" aria-label="CAPAX">
 <path class="L" fill="#00BF63" fill-rule="evenodd" d="M370 498 C360 462 330 451 284 451 C222 451 194 476 194 516 C194 556 222 581 284 581 C330 581 360 569 370 533 L313 533 C306 544 297 547 281 547 C258 547 247 535 247 516 C247 497 258 484 281 484 C297 484 306 488 313 498 Z"/>
@@ -64,13 +59,8 @@ html,body{margin:0;height:100%;background-color:var(--borde);overflow:hidden;ove
 (function(){
   var sp=document.getElementById('sp'),lg=document.getElementById('lg'),app=document.getElementById('app');
   var termino=false,listo=false,hecho=false,destino=undefined,cargo=false;
-  var fuentes=[];
- function base(){var ta=document.getElementById('ta'),tb=document.getElementById('tb');return window.innerHeight-(ta?ta.offsetHeight:0)-(tb?tb.offsetHeight:0)}
- function vista(w){try{w.postMessage({capax:'vista',h:base()},'*')}catch(x){}}
- window.addEventListener('resize',function(){fuentes.forEach(vista)});
- function quitar(rect){if(hecho)return;hecho=true;lg.classList.remove('pulso');
+  function quitar(rect){if(hecho)return;hecho=true;lg.classList.remove('pulso');
     if(rect&&rect.w>10){
-      var fr=app.getBoundingClientRect();rect={x:rect.x+fr.left,y:rect.y+fr.top,w:rect.w,h:rect.h};
       var b=lg.getBoundingClientRect(),k=b.width/960,px=b.left+5*k,py=b.top+15*k,sc=(rect.w/949)/k;
       var tx=rect.x-b.left-sc*(px-b.left),ty=rect.y-b.top-sc*(py-b.top);
       lg.classList.add('vuela');lg.style.transform='translate('+tx+'px,'+ty+'px) scale('+sc+')';
@@ -78,9 +68,7 @@ html,body{margin:0;height:100%;background-color:var(--borde);overflow:hidden;ove
     }else{lg.classList.add('sale');sp.className='solo fuera'}
     setTimeout(function(){sp.remove()},1200)}
   function revisar(){if(!termino)return;if(listo)quitar(destino);else lg.classList.add('pulso')}
-  window.addEventListener('message',function(e){var d=e.data;if(d&&d.capax==='listo'){listo=true;destino=d.logo;revisar()}
-    if(d&&d.capax==='alto'&&e.source){if(fuentes.indexOf(e.source)<0)fuentes.push(e.source);vista(e.source)}
-    if(d&&d.capax==='fondo'){var ok=function(c){c=String(c||'');return /^(#|rgb)/.test(c)&&!/,\s*0\)$/.test(c)?c:''};var t=ok(d.top),u=ok(d.bottom)||t;if(t)document.getElementById('ta').style.backgroundColor=t;if(u)document.getElementById('tb').style.backgroundColor=u}});
+  window.addEventListener('message',function(e){var d=e.data;if(d&&d.capax==='listo'){listo=true;destino=d.logo;revisar()}});
   app.addEventListener('load',function(){cargo=true;setTimeout(function(){if(!listo){listo=true;destino=null;revisar()}},8000)});
   setTimeout(function(){termino=true;revisar()},2500);
   setTimeout(function(){quitar(null)},20000);
