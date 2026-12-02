@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>CAPAX</title>
-<!-- cascara v5 · 02-12-2026 -->
+<!-- cascara v6 · 02-12-2026 -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -65,8 +65,9 @@ html,body{margin:0;height:100%;background-color:var(--borde);overflow:hidden;ove
   var sp=document.getElementById('sp'),lg=document.getElementById('lg'),app=document.getElementById('app');
   var termino=false,listo=false,hecho=false,destino=undefined,cargo=false;
   var fuentes=[];
- function base(){var ta=document.getElementById('ta'),tb=document.getElementById('tb');return window.innerHeight-(ta?ta.offsetHeight:0)-(tb?tb.offsetHeight:0)}
- function vista(w){try{w.postMessage({capax:'vista',h:base()},'*')}catch(x){}}
+ function base(){var ta=document.getElementById('ta'),h=window.innerHeight;try{if(navigator.standalone&&matchMedia('(orientation: portrait)').matches)h=Math.max(h,screen.height)}catch(x){}return h-(ta?ta.offsetHeight:0)}
+ function abajo(){var tb=document.getElementById('tb');return tb?tb.offsetHeight:0}
+ function vista(w){try{w.postMessage({capax:'vista',h:base(),sb:abajo()},'*')}catch(x){}}
  window.addEventListener('resize',function(){fuentes.forEach(vista)});
  function quitar(rect){if(hecho)return;hecho=true;lg.classList.remove('pulso');
     if(rect&&rect.w>10){
