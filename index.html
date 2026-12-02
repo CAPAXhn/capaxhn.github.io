@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CAPAX</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CAPAX">
+<meta name="theme-color" content="#0f1412" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f8f7" media="(prefers-color-scheme: light)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<style>
+:root{--bg:#f6f8f7}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1412}}
+html,body{margin:0;height:100%;background:var(--bg);overflow:hidden;overscroll-behavior:none}
+#app{position:fixed;inset:0;width:100%;height:100%;border:0;background:var(--bg)}
+#sp{position:fixed;top:0;left:0;width:100%;height:100vh;height:100svh;z-index:2;background:var(--bg);display:flex;align-items:center;justify-content:center;padding-bottom:4svh;box-sizing:border-box;transition:background-color .35s ease .55s,opacity .35s ease .55s,visibility 0s linear .9s}
+#sp.fuera{opacity:0;visibility:hidden;background-color:transparent}
+#sp.solo{transition:opacity .45s ease,visibility 0s linear .45s}
+#lg.vuela{transition:transform .6s cubic-bezier(.4,0,.2,1)}
+#lg.sale{transition:transform .45s ease;transform:scale(1.08)}
+#lg{width:min(72vw,360px);overflow:visible;transform-origin:0 0}
+#lg *{transform-box:fill-box}
+.L{opacity:0;transform-origin:50% 50%}
+#xg,#dot{transform-origin:50% 50%}
+.go #xg{animation:pxg 1.9s forwards}
+@keyframes pxg{0%{transform:translateX(-380px) scale(1.5);opacity:0;animation-timing-function:ease-out}10%{opacity:1}50%{transform:translateX(-380px) scale(1.5);animation-timing-function:cubic-bezier(.45,0,.4,1)}100%{transform:none;opacity:1}}
+.go #dot{animation:salto .9s ease-out forwards}
+@keyframes salto{0%{transform:translateY(-200px)}30%{transform:translateY(0) scale(1.3,.7)}50%{transform:translateY(-70px)}68%{transform:translateY(0) scale(1.15,.85)}82%{transform:translateY(-22px)}100%{transform:none}}
+.go .L{animation:sale .5s cubic-bezier(.2,1.2,.4,1) forwards}
+@keyframes sale{from{opacity:0;transform:translateX(-40px) scale(.8)}to{opacity:1;transform:none}}
+.L:nth-child(1){animation-delay:1s!important}.L:nth-child(2){animation-delay:1.2s!important}.L:nth-child(3){animation-delay:1.4s!important}.L:nth-child(4){animation-delay:1.6s!important}
+#lg.pulso{animation:pulso 1.6s ease-in-out infinite}
+@keyframes pulso{50%{opacity:.55;transform:scale(.97)}}
+@media(prefers-reduced-motion:reduce){.go #xg,.go #dot,.go .L,#lg.pulso{animation:none!important;opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+<div id="sp" aria-hidden="true">
+<svg id="lg" class="go" viewBox="185 380 960 210" role="img" aria-label="CAPAX">
+<path class="L" fill="#00BF63" fill-rule="evenodd" d="M370 498 C360 462 330 451 284 451 C222 451 194 476 194 516 C194 556 222 581 284 581 C330 581 360 569 370 533 L313 533 C306 544 297 547 281 547 C258 547 247 535 247 516 C247 497 258 484 281 484 C297 484 306 488 313 498 Z"/>
+<path class="L" fill="#00BF63" fill-rule="evenodd" d="M363 578 L444 453 L493 453 L573 578 L520 578 L508 557 L428 557 L417 578 Z M447 526 L468 489 L490 526 Z"/>
+<path class="L" fill="#2864FF" fill-rule="evenodd" d="M589 453 L676 453 C740 453 761 469 761 497 C761 526 740 542 676 542 L642 542 L642 578 L589 578 Z M642 484 L676 484 C702 484 708 488 708 497 C708 507 702 511 676 511 L642 511 Z"/>
+<path class="L" fill="#2864FF" fill-rule="evenodd" d="M741 578 L822 453 L872 453 L952 578 L899 578 L887 557 L807 557 L795 578 Z M825 526 L847 489 L869 526 Z"/>
+<g id="xg">
+<path fill="#2864FF" d="M955 453 L1008 453 L1045 489 L1082 453 L1135 453 L1070 514 L1135 578 L1082 578 L1045 540 L1009 578 L955 578 L1020 514 Z"/>
+<circle id="dot" cx="1045" cy="426" r="27" fill="#00BF63"/>
+</g>
+</svg>
+</div>
+<iframe id="app" title="CAPAX" src="https://script.google.com/macros/s/AKfycbxHTsdEp53J3-m5paE3B0pgEX1k1MSlM-AkhqA1cK3LCxUo3kRJmuBbWZG6-Dho4yGsVA/exec" allow="clipboard-write"></iframe>
+<script>
+(function(){
+  var sp=document.getElementById('sp'),lg=document.getElementById('lg'),app=document.getElementById('app');
+  var termino=false,listo=false,hecho=false,destino=undefined,cargo=false;
+  function quitar(rect){if(hecho)return;hecho=true;lg.classList.remove('pulso');
+    if(rect&&rect.w>10){
+      var b=lg.getBoundingClientRect(),k=b.width/960,px=b.left+5*k,py=b.top+15*k,sc=(rect.w/949)/k;
+      var tx=rect.x-b.left-sc*(px-b.left),ty=rect.y-b.top-sc*(py-b.top);
+      lg.classList.add('vuela');lg.style.transform='translate('+tx+'px,'+ty+'px) scale('+sc+')';
+      sp.className='fuera';
+    }else{lg.classList.add('sale');sp.className='solo fuera'}
+    setTimeout(function(){sp.remove()},1200)}
+  function revisar(){if(!termino)return;if(listo)quitar(destino);else lg.classList.add('pulso')}
+  window.addEventListener('message',function(e){var d=e.data;if(d&&d.capax==='listo'){listo=true;destino=d.logo;revisar()}});
+  app.addEventListener('load',function(){cargo=true;setTimeout(function(){if(!listo){listo=true;destino=null;revisar()}},8000)});
+  setTimeout(function(){termino=true;revisar()},2500);
+  setTimeout(function(){quitar(null)},20000);
+})();
+</script>
+</body>
+</html>
