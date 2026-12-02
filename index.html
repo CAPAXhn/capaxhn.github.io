@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>CAPAX</title>
-<!-- cascara v4 · 02-12-2026 -->
+<!-- cascara v5 · 02-12-2026 -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -23,7 +23,7 @@ html,body{margin:0;height:100%;background-color:var(--borde);overflow:hidden;ove
 #ta,#tb{position:fixed;left:0;right:0;z-index:1;background-color:var(--borde)}
 #ta{top:0;height:env(safe-area-inset-top,0px)}
 #tb{bottom:0;height:env(safe-area-inset-bottom,0px)}
-#app{position:fixed;left:0;top:env(safe-area-inset-top,0px);width:100%;height:calc(100% - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));border:0;background:var(--bg)}
+#app{position:fixed;left:0;top:env(safe-area-inset-top,0px);width:100%;height:calc(100% - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) + 200px);border:0;background:var(--bg)}
 #sp{position:fixed;top:0;left:0;width:100%;height:100vh;height:100svh;z-index:2;background:var(--bg);display:flex;align-items:center;justify-content:center;padding-bottom:4svh;box-sizing:border-box;transition:background-color .35s ease .55s,opacity .35s ease .55s,visibility 0s linear .9s}
 #sp.fuera{opacity:0;visibility:hidden;background-color:transparent}
 #sp.solo{transition:opacity .45s ease,visibility 0s linear .45s}
@@ -64,12 +64,11 @@ html,body{margin:0;height:100%;background-color:var(--borde);overflow:hidden;ove
 (function(){
   var sp=document.getElementById('sp'),lg=document.getElementById('lg'),app=document.getElementById('app');
   var termino=false,listo=false,hecho=false,destino=undefined,cargo=false;
-  var extra=0;
-  function base(){var ta=document.getElementById('ta'),tb=document.getElementById('tb');return window.innerHeight-(ta?ta.offsetHeight:0)-(tb?tb.offsetHeight:0)}
-  function ajustarAlto(h){var b=base(),actual=app.getBoundingClientRect().height;
-    if(Math.abs(h-b)<2)return;extra=Math.max(0,Math.min(400,actual-h));app.style.height=(b+extra)+'px'}
-  window.addEventListener('resize',function(){if(extra)app.style.height=(base()+extra)+'px'});
-  function quitar(rect){if(hecho)return;hecho=true;lg.classList.remove('pulso');
+  var fuentes=[];
+ function base(){var ta=document.getElementById('ta'),tb=document.getElementById('tb');return window.innerHeight-(ta?ta.offsetHeight:0)-(tb?tb.offsetHeight:0)}
+ function vista(w){try{w.postMessage({capax:'vista',h:base()},'*')}catch(x){}}
+ window.addEventListener('resize',function(){fuentes.forEach(vista)});
+ function quitar(rect){if(hecho)return;hecho=true;lg.classList.remove('pulso');
     if(rect&&rect.w>10){
       var fr=app.getBoundingClientRect();rect={x:rect.x+fr.left,y:rect.y+fr.top,w:rect.w,h:rect.h};
       var b=lg.getBoundingClientRect(),k=b.width/960,px=b.left+5*k,py=b.top+15*k,sc=(rect.w/949)/k;
@@ -80,7 +79,7 @@ html,body{margin:0;height:100%;background-color:var(--borde);overflow:hidden;ove
     setTimeout(function(){sp.remove()},1200)}
   function revisar(){if(!termino)return;if(listo)quitar(destino);else lg.classList.add('pulso')}
   window.addEventListener('message',function(e){var d=e.data;if(d&&d.capax==='listo'){listo=true;destino=d.logo;revisar()}
-    if(d&&d.capax==='alto'&&d.h>100)ajustarAlto(+d.h);
+    if(d&&d.capax==='alto'&&e.source){if(fuentes.indexOf(e.source)<0)fuentes.push(e.source);vista(e.source)}
     if(d&&d.capax==='fondo'){var ok=function(c){c=String(c||'');return /^(#|rgb)/.test(c)&&!/,\s*0\)$/.test(c)?c:''};var t=ok(d.top),u=ok(d.bottom)||t;if(t)document.getElementById('ta').style.backgroundColor=t;if(u)document.getElementById('tb').style.backgroundColor=u}});
   app.addEventListener('load',function(){cargo=true;setTimeout(function(){if(!listo){listo=true;destino=null;revisar()}},8000)});
   setTimeout(function(){termino=true;revisar()},2500);
