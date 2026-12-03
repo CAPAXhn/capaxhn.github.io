@@ -489,7 +489,7 @@ document.addEventListener('change',e=>{const t=e.target;if(!t.closest||!t.closes
   if(t.name==='pt'){const p=t.closest('.pt'),m=p.querySelector('.pm');if(t.checked&&!(+m.value))m.focus();revisarComp(true)}});
 document.addEventListener('toggle',e=>{if(e.target&&e.target.matches&&e.target.matches('#f details.mas'))descVer()},true);
 document.addEventListener('input',e=>{const t=e.target;if(!t.closest||!t.closest('#f'))return;
-  if(t.classList.contains('pm')){const c=t.closest('.pt').querySelector('[name=pt]');if(+t.value>0&&!c.checked)c.checked=true;revisarComp(true)}
+  if(t.classList.contains('pm')&&t.closest('.pt')){const c=t.closest('.pt').querySelector('[name=pt]');if(+t.value>0&&!c.checked)c.checked=true;revisarComp(true)}
   else if(t.name==='monto'){t.dataset.tocado='1';revisarComp(false)}});
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-seg]');if(!t)return;const w=t.parentElement;w.querySelectorAll('[data-seg]').forEach(x=>{x.classList.toggle('on',x===t);const p=$(x.dataset.seg);if(p)p.hidden=x!==t})});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-copiar]');if(!b)return;const v=b.dataset.copiar;
