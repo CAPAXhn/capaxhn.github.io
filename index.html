@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CAPAX</title>
-<!-- app web v2.0 · 03-12-2026 · opcion B: la app vive en GitHub y llama a Apps Script sin sesion de Google · basada en Index v1.0.40 -->
+<!-- app web v2.1 · 03-12-2026 · aportaciones en revisión, meses que debe y aviso de comprobante repetido · v2.0: opcion B: la app vive en GitHub y llama a Apps Script sin sesion de Google · basada en Index v1.0.40 -->
 <base target="_top">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -280,6 +280,8 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const L=n=>'L\u00a0'+(Math.round((+n||0)*100)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const apRev=()=>Math.round(sum((D&&D.comprobantes||[]).filter(c=>c.tipo==='Aportación'&&/revis/i.test(c.estado||'')),c=>+c.monto||0)*100)/100;
+const apTit=x=>{const k=Math.max(1,Math.ceil(((+x||0)-0.5)/500)),h=new Date(),ms=[];for(let i=k-1;i>=0;i--)ms.push(MES[(h.getMonth()-i+1200)%12]);return k===1?`Aportación de ${ms[0]}`:k===2?`Aportaciones de ${ms[0]} y ${ms[1]}`:`Aportaciones de ${ms[0]} a ${ms[k-1]} (${k} meses)`};
 const API='https://script.google.com/macros/s/AKfycbxHTsdEp53J3-m5paE3B0pgEX1k1MSlM-AkhqA1cK3LCxUo3kRJmuBbWZG6-Dho4yGsVA/exec';
 const run=(fn,...a)=>fetch(API,{method:'POST',credentials:'omit',cache:'no-store',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,args:a})}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(j=>{if(!j||j.ok!==true)throw new Error((j&&j.error)||'Respuesta vacía');return j.r});
 const store={get(){try{return localStorage.getItem('capax-tok')||sessionStorage.getItem('capax-tok')}catch(e){return null}},set(t,rec){try{(rec?localStorage:sessionStorage).setItem('capax-tok',t)}catch(e){}},clear(){try{localStorage.removeItem('capax-tok');sessionStorage.removeItem('capax-tok');localStorage.removeItem('capax-d');sessionStorage.removeItem('capax-d')}catch(e){}},guardarD(d){try{const ls=!!localStorage.getItem('capax-tok');(ls?localStorage:sessionStorage).setItem('capax-d',JSON.stringify({t:Date.now(),d:d}))}catch(e){}},leerD(){try{const g=localStorage.getItem('capax-d')||sessionStorage.getItem('capax-d');if(!g)return null;const o=JSON.parse(g);return o&&o.d&&o.d.persona?o:null}catch(e){return null}}};
@@ -351,7 +353,7 @@ function vCuenta(){const nom=D.persona.nombre.split(' ')[0],{cs,qs,venc}=proximo
   if(qs.length){const tot=venc.length?sum(venc,q=>q.pagar+q.mora):qs[0].pagar;
     hero=`<section class="card hero ${venc.length?'bad':''}"><span class="meta">💳 ${venc.length?'Tenés pagos atrasados':'Tu próximo pago'}</span><b class="big">${L(tot)}</b><span>${venc.length?`${venc.length} cuota${venc.length>1?'s':''} vencida${venc.length>1?'s':''} · incluye mora de ${L(sum(venc,q=>q.mora))}`:`Cuota ${qs[0].n} de ${esc(qs[0].cr)} · vence el ${esc(qs[0].f)}`}</span>
       <div class="btns"><button class="primary" data-open="comp">📤 Subir comprobante</button><button class="ghost" data-open="cr:${esc(qs[0].cr)}">📅 Ver plan</button></div></section>`}
-  else if(D.socio){const al=a.debe<0.5;hero=`<section class="card hero ${/atras/.test(a.est)?'warn':''}"><span class="meta">🤝 Aportación de ${MES[new Date().getMonth()]}</span><b class="big">${al?'Al día':L(a.debe)}</b><span>${al?`Llevás ${L(a.ord)} en ordinarias`:`Te falta para completar el mes · llevás ${L(a.ord)}`}</span><div class="btns">${al?'':'<button class="primary" data-open="comp">📤 Subir comprobante</button>'}<button class="${al?'primary':'ghost'}" data-open="sol">➕ Solicitar crédito</button></div></section>`}
+  else if(D.socio){const rv=apRev(),falta=Math.max(0,Math.round((a.debe-rv)*100)/100),al=a.debe<0.5,cub=!al&&falta<0.5,ok=al||cub;hero=`<section class="card hero ${/atras/.test(a.est)&&!ok?'warn':''}"><span class="meta">🤝 ${ok?'Aportación de '+MES[new Date().getMonth()]:apTit(falta)}</span><b class="big">${al?'Al día':cub?'En revisión':L(falta)}</b><span>${al?`Llevás ${L(a.ord)} en ordinarias`:cub?`Enviaste ${L(rv)} · Tesorería lo está revisando`:rv>0.5?`Enviaste ${L(rv)} (en revisión) · te faltaría ${L(falta)}`:`Te falta para completar · llevás ${L(a.ord)}`}</span><div class="btns">${ok?'':'<button class="primary" data-open="comp">📤 Subir comprobante</button>'}<button class="${ok?'primary':'ghost'}" data-open="sol">➕ Solicitar crédito</button></div></section>`}
   else hero=`<section class="card hero"><b>Sin pagos pendientes</b></section>`;
   const enRev=D.comprobantes.filter(c=>/revis/i.test(c.estado)),rech=D.comprobantes.filter(c=>/rechaz/i.test(c.estado)).slice(0,1);
   const sal=sum(cs,c=>c.saldo),avM=D.aval.filter(c=>c.vencidas);
@@ -419,10 +421,11 @@ function sheet(k){const a=D.aport,{cs,venc}=proximo();
     <p class="notas" style="padding:0;text-align:center">Cálculo aproximado · Lo confirma el Comité de Crédito</p></div>`]}
   if(k==='info')return['ℹ️ Información de CAPAX',D.info.map(r=>`<div class="it"><span><b>${esc(r.tit)}</b><span class="meta">${esc(r.tipo)}${r.f?' · '+esc(r.f):''}</span><span class="meta" style="white-space:normal">${esc(r.det||'')}</span>${r.url?`<a class="lnk" href="${esc(r.url)}" target="_blank" rel="noopener">Abrir ↗</a>`:''}</span></div>`).join('')];
   if(k==='comp'||k.startsWith('comp:')){const pre=k.slice(5),hoyF=new Date().toISOString().slice(0,10),opts=cs.map(c=>{const v=c.cuotas.filter(q=>q.est==='Vencida'),n=c.cuotas.find(q=>q.est!=='Pagada');return{v:'c:'+c.id,l:v.length?`${v.length>1?v.length+' cuotas vencidas':'Cuota vencida'} · ${c.id}`:`Cuota${n&&n.n?' '+n.n:''} · ${c.id}`,s:v.length?'incluye mora':n&&n.f?'vence el '+n.f:'',m:v.length?sum(v,q=>q.pagar+q.mora):(n?n.pagar:0),venc:v.length>0}});
-    if(D.socio){opts.push({v:'a',l:`Aportación de ${MES[new Date().getMonth()]}`,s:a.debe>0.5?a.est:'',m:a.debe>0.5?a.debe:500});opts.push({v:'x',l:'Aportación extraordinaria',s:'voluntaria',m:0})}
+    const rvA=apRev(),faltaA=Math.max(0,Math.round((a.debe-rvA)*100)/100);
+    if(D.socio){opts.push({v:'a',l:faltaA>0.5?apTit(faltaA):`Aportación de ${MES[new Date().getMonth()]}`,s:(rvA>0.5?`ya enviaste ${L(rvA)} (en revisión)`:'')+(faltaA>0.5&&rvA<0.5?a.est:''),m:faltaA>0.5?faltaA:500});opts.push({v:'x',l:'Aportación extraordinaria',s:'voluntaria',m:0})}
     if(!opts.length)return['📤 Subir comprobante','<p class="empty">No tenés pagos pendientes.</p>'];
     const marc=new Set(pre==='apor'?['a']:pre?['c:'+pre]:[...opts.filter(o=>o.venc).map(o=>o.v)]);
-    if(!pre){if(!marc.size&&cs.length)marc.add('c:'+cs[0].id);if(D.socio&&a.debe>0.5)marc.add('a')}
+    if(!pre){if(!marc.size&&cs.length)marc.add('c:'+cs[0].id);if(D.socio&&faltaA>0.5)marc.add('a')}
     if(!marc.size)marc.add(opts[0].v);
     const tot0=sum(opts.filter(o=>marc.has(o.v)),o=>o.m),cta=String(D.cuentaPago||'').trim(),num=(cta.match(/\d[\d\- ]{4,}\d/)||[''])[0].replace(/\s/g,'');
     pantalla='subir comprobante';
@@ -510,8 +513,8 @@ async function enviarComp(b){const f=$('f'),fd=new FormData(f),file=f.querySelec
   if(!file){fsay('Adjuntá la foto o el PDF del comprobante.',true);return}
   b.disabled=true;fsay('Preparando el archivo…');let a;try{a=await leerArchivo(file)}catch(x){fsay(x.message,true);b.disabled=false;return}
   const [y,m,d]=String(fd.get('fecha')||'').split('-');fsay('Enviando…');
-  const r=await llamar('subirComprobante',{partes:ps.map(p=>({tipo:p.tipo,cr:p.cr,monto:p.monto})),total,desc,fecha:d?`${d}/${m}/${y}`:'',medio:fd.get('medio'),ref:fd.get('ref')},a.b64,a.tipo);
-  if(!r){b.disabled=false;return}if(!r.ok){fsay(r.msg,true);b.disabled=false;return}
+  const r=await llamar('subirComprobante',{partes:ps.map(p=>({tipo:p.tipo,cr:p.cr,monto:p.monto})),total,desc,fecha:d?`${d}/${m}/${y}`:'',medio:fd.get('medio'),ref:fd.get('ref'),forzar:b.dataset.forzar==='1'},a.b64,a.tipo);
+  if(!r){b.disabled=false;return}if(!r.ok){if(r.posibleDup){b.dataset.forzar='1';b.textContent='Es otro pago · Enviar igual'}fsay(r.msg,true);b.disabled=false;return}
   D=r.datos;pintar();cerrar();toast(r.partes>1?`✅ Comprobante enviado en ${r.partes} partes (${r.id}) · En revisión`:`✅ Comprobante ${r.id} enviado · En revisión`)}
 async function enviarRep(b){const f=$('f'),desc=f.querySelector('[name=desc]').value,file=f.querySelector('[name=file]').files[0];b.disabled=true;fsay('Enviando…');let a=null;
   try{a=await leerArchivo(file)}catch(x){fsay(x.message,true);b.disabled=false;return}
