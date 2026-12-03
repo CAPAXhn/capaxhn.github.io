@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CAPAX</title>
-<!-- app web v2.3 · 03-12-2026 · misma imagen se rechaza; referencia opcional pero única · v2.1: aportaciones en revisión, meses que debe y aviso de comprobante repetido · v2.0: opcion B: la app vive en GitHub y llama a Apps Script sin sesion de Google · basada en Index v1.0.40 -->
+<!-- app web v2.4 · 03-12-2026 · la referencia se lee de la foto (servidor) · v2.3: misma imagen se rechaza; referencia opcional pero única · v2.1: aportaciones en revisión, meses que debe y aviso de comprobante repetido · v2.0: opcion B: la app vive en GitHub y llama a Apps Script sin sesion de Google · basada en Index v1.0.40 -->
 <base target="_top">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -437,7 +437,7 @@ function sheet(k){const a=D.aport,{cs,venc}=proximo();
       <label class="fl" id="descW"${varias?'':' hidden'}><span id="descL">${varias?'Descripción (obligatoria)':'Nota (opcional)'}</span><textarea name="desc" rows="2" placeholder="Ej.: cuota de diciembre del crédito y aportación de diciembre"></textarea></label>
       <div class="dos">${fld('Fecha',`<input name="fecha" type="date" max="${hoyF}" value="${hoyF}">`)}${fld('Cómo pagaste',`<select name="medio"><option value="Depósito en Chorotega">Depósito</option><option value="ACH / transferencia">ACH / transf.</option></select>`)}</div>
       ${fld('Foto o PDF del comprobante',`<input name="file" type="file" accept="image/&#42;,application/pdf">`)}
-      ${fld('N.º de referencia (opcional)',`<input name="ref" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Sale en tu comprobante">`)}
+      ${fld('N.º de referencia (opcional)',`<input name="ref" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="La app la lee sola de la foto">`)}
       <details class="mas"><summary>+ Agregar nota</summary></details></form>
       <div class="btns"><p class="msg" id="fm" role="status"></p><button class="primary" id="bComp">Enviar comprobante</button><p class="note pn">Queda en revisión hasta que Tesorería lo confirme.</p></div>`]}
   if(k==='casa')return['📲 Guardala como app',`<h3 class="sub">Android (Chrome)</h3><p>1. Tocá los tres puntos ⋮ arriba a la derecha.<br>2. Tocá <b>Agregar a la pantalla principal</b>.<br>3. Poné el nombre “CAPAX” y tocá <b>Agregar</b>.</p><h3 class="sub">iPhone (Safari)</h3><p>1. Tocá el botón de compartir ⬆️ abajo.<br>2. Tocá <b>Agregar a pantalla de inicio</b>.<br>3. Tocá <b>Agregar</b>.</p><p class="note">Te queda un ícono como cualquier app. Si marcaste “Recordarme”, entrás directo durante 90 días.</p>`];
@@ -513,7 +513,7 @@ async function enviarComp(b){const f=$('f'),fd=new FormData(f),file=f.querySelec
   if(ps.length>1&&desc.length<5){fsay('Escribí una descripción de lo que estás pagando.',true);f.querySelector('[name=desc]').focus();return}
   if(!file){fsay('Adjuntá la foto o el PDF del comprobante.',true);return}
   b.disabled=true;fsay('Preparando el archivo…');let a;try{a=await leerArchivo(file)}catch(x){fsay(x.message,true);b.disabled=false;return}
-  const [y,m,d]=String(fd.get('fecha')||'').split('-');fsay('Enviando…');
+  const [y,m,d]=String(fd.get('fecha')||'').split('-');fsay('Enviando y revisando el comprobante…');
   const r=await llamar('subirComprobante',{partes:ps.map(p=>({tipo:p.tipo,cr:p.cr,monto:p.monto})),total,desc,fecha:d?`${d}/${m}/${y}`:'',medio:fd.get('medio'),ref:fd.get('ref'),forzar:b.dataset.forzar==='1'},a.b64,a.tipo);
   if(!r){b.disabled=false;return}if(!r.ok){if(r.posibleDup){b.dataset.forzar='1';b.textContent='Es otro pago · Enviar igual'}if(r.falta==='ref'){try{f.querySelector('[name=ref]').focus()}catch(x){}}fsay(r.msg,true);b.disabled=false;return}
   D=r.datos;pintar();cerrar();toast(r.partes>1?`✅ Comprobante enviado en ${r.partes} partes (${r.id}) · En revisión`:`✅ Comprobante ${r.id} enviado · En revisión`)}
