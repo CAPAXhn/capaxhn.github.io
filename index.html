@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CAPAX</title>
-<!-- app web v2.4 · 03-12-2026 · la referencia se lee de la foto (servidor) · v2.3: misma imagen se rechaza; referencia opcional pero única · v2.1: aportaciones en revisión, meses que debe y aviso de comprobante repetido · v2.0: opcion B: la app vive en GitHub y llama a Apps Script sin sesion de Google · basada en Index v1.0.40 -->
+<!-- app web v2.5 · 03-12-2026 · revisión: límite de errores, se actualiza sola, cuota de aportación desde Parámetros · v2.4: la referencia se lee de la foto (servidor) · v2.3: misma imagen se rechaza; referencia opcional pero única · v2.1: aportaciones en revisión, meses que debe y aviso de comprobante repetido · v2.0: opcion B: la app vive en GitHub y llama a Apps Script sin sesion de Google · basada en Index v1.0.40 -->
 <base target="_top">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -269,6 +269,18 @@ main{padding-bottom:calc(80px + max(env(safe-area-inset-bottom),var(--sb)) + var
   setTimeout(function(){quitar(null)},20000);
 })();
 </script>
+<script>
+(function(){
+  try{
+    var mio=(document.documentElement.innerHTML.match(/app web v[0-9.]+/)||[''])[0];
+    if(!mio)return;
+    fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
+      var nuevo=(t.match(/app web v[0-9.]+/)||[''])[0];
+      if(nuevo&&nuevo!==mio&&sessionStorage.getItem('capax-act')!==nuevo){sessionStorage.setItem('capax-act',nuevo);location.replace(location.pathname+'?v='+Date.now())}
+    }).catch(function(){});
+  }catch(e){}
+})();
+</script>
 <div id="root"></div>
 <dialog id="dlg" aria-labelledby="dT"><div class="dh"><button id="dB" aria-label="Volver" hidden>‹</button><h2 id="dT" tabindex="-1"></h2><button id="dX" aria-label="Cerrar">×</button></div><div class="dc" id="dC"></div></dialog>
 <div id="toast" role="status"></div>
@@ -281,13 +293,14 @@ const L=n=>'L\u00a0'+(Math.round((+n||0)*100)/100).toLocaleString('en-US',{minim
 const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
 const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const apRev=()=>Math.round(sum((D&&D.comprobantes||[]).filter(c=>c.tipo==='Aportación'&&/revis/i.test(c.estado||'')),c=>+c.monto||0)*100)/100;
-const apTit=x=>{const k=Math.max(1,Math.ceil(((+x||0)-0.5)/500)),h=new Date(),ms=[];for(let i=k-1;i>=0;i--)ms.push(MES[(h.getMonth()-i+1200)%12]);return k===1?`Aportación de ${ms[0]}`:k===2?`Aportaciones de ${ms[0]} y ${ms[1]}`:`Aportaciones de ${ms[0]} a ${ms[k-1]} (${k} meses)`};
+const apCuota=()=>(D&&D.aport&&+D.aport.cuota)||500;
+const apTit=x=>{const k=Math.max(1,Math.ceil(((+x||0)-0.5)/apCuota())),h=new Date(),ms=[];for(let i=k-1;i>=0;i--)ms.push(MES[(h.getMonth()-i+1200)%12]);return k===1?`Aportación de ${ms[0]}`:k===2?`Aportaciones de ${ms[0]} y ${ms[1]}`:`Aportaciones de ${ms[0]} a ${ms[k-1]} (${k} meses)`};
 const API='https://script.google.com/macros/s/AKfycbxHTsdEp53J3-m5paE3B0pgEX1k1MSlM-AkhqA1cK3LCxUo3kRJmuBbWZG6-Dho4yGsVA/exec';
 const run=(fn,...a)=>fetch(API,{method:'POST',credentials:'omit',cache:'no-store',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,args:a})}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(j=>{if(!j||j.ok!==true)throw new Error((j&&j.error)||'Respuesta vacía');return j.r});
 const store={get(){try{return localStorage.getItem('capax-tok')||sessionStorage.getItem('capax-tok')}catch(e){return null}},set(t,rec){try{(rec?localStorage:sessionStorage).setItem('capax-tok',t)}catch(e){}},clear(){try{localStorage.removeItem('capax-tok');sessionStorage.removeItem('capax-tok');localStorage.removeItem('capax-d');sessionStorage.removeItem('capax-d')}catch(e){}},guardarD(d){try{const ls=!!localStorage.getItem('capax-tok');(ls?localStorage:sessionStorage).setItem('capax-d',JSON.stringify({t:Date.now(),d:d}))}catch(e){}},leerD(){try{const g=localStorage.getItem('capax-d')||sessionStorage.getItem('capax-d');if(!g)return null;const o=JSON.parse(g);return o&&o.d&&o.d.persona?o:null}catch(e){return null}}};
 let TOK=store.get(),D=null,TEC=null,vista='cuenta',stack=[],pantalla='inicio';
 function toast(t){const el=$('toast');el.textContent=t;el.className='show';clearTimeout(el._t);el._t=setTimeout(()=>el.className='',3500)}
-window.addEventListener('error',e=>{try{run('anotarError',TOK,pantalla,String(e.message)+' @'+e.lineno)}catch(x){}});
+const ERRV={};let ERRN=0;window.addEventListener('error',e=>{try{const m=String(e.message)+' @'+e.lineno;if(ERRV[m]||ERRN>=5)return;ERRV[m]=1;ERRN++;run('anotarError',TOK,pantalla,m).catch(()=>{})}catch(x){}});
 async function llamar(fn,...a){try{const r=await run(fn,TOK,...a);if(r&&r.sesion===false){store.clear();TOK=null;D=null;cerrar();login();toast(r.msg);return null}return r}catch(e){toast('Sin conexión o error. Probá de nuevo.');return null}}
 const fld=(l,h)=>`<label class="fl"><span>${esc(l)}</span>${h}</label>`;
 const pill=(e,c)=>`<span class="pill ${c||(/venc|rech/i.test(e)?'p-red':/pend|revis/i.test(e)?'p-amb':/pag|confirm|al d|aprob|resuel/i.test(e)?'p-g':'p-b')}">${esc(e)}</span>`;
@@ -422,7 +435,7 @@ function sheet(k){const a=D.aport,{cs,venc}=proximo();
   if(k==='info')return['ℹ️ Información de CAPAX',D.info.map(r=>`<div class="it"><span><b>${esc(r.tit)}</b><span class="meta">${esc(r.tipo)}${r.f?' · '+esc(r.f):''}</span><span class="meta" style="white-space:normal">${esc(r.det||'')}</span>${r.url?`<a class="lnk" href="${esc(r.url)}" target="_blank" rel="noopener">Abrir ↗</a>`:''}</span></div>`).join('')];
   if(k==='comp'||k.startsWith('comp:')){const pre=k.slice(5),hoyF=new Date().toISOString().slice(0,10),opts=cs.map(c=>{const v=c.cuotas.filter(q=>q.est==='Vencida'),n=c.cuotas.find(q=>q.est!=='Pagada');return{v:'c:'+c.id,l:v.length?`${v.length>1?v.length+' cuotas vencidas':'Cuota vencida'} · ${c.id}`:`Cuota${n&&n.n?' '+n.n:''} · ${c.id}`,s:v.length?'incluye mora':n&&n.f?'vence el '+n.f:'',m:v.length?sum(v,q=>q.pagar+q.mora):(n?n.pagar:0),venc:v.length>0}});
     const rvA=apRev(),faltaA=Math.max(0,Math.round((a.debe-rvA)*100)/100);
-    if(D.socio){opts.push({v:'a',l:faltaA>0.5?apTit(faltaA):`Aportación de ${MES[new Date().getMonth()]}`,s:(rvA>0.5?`ya enviaste ${L(rvA)} (en revisión)`:'')+(faltaA>0.5&&rvA<0.5?a.est:''),m:faltaA>0.5?faltaA:500});opts.push({v:'x',l:'Aportación extraordinaria',s:'voluntaria',m:0})}
+    if(D.socio){opts.push({v:'a',l:faltaA>0.5?apTit(faltaA):`Aportación de ${MES[new Date().getMonth()]}`,s:(rvA>0.5?`ya enviaste ${L(rvA)} (en revisión)`:'')+(faltaA>0.5&&rvA<0.5?a.est:''),m:faltaA>0.5?faltaA:apCuota()});opts.push({v:'x',l:'Aportación extraordinaria',s:'voluntaria',m:0})}
     if(!opts.length)return['📤 Subir comprobante','<p class="empty">No tenés pagos pendientes.</p>'];
     const marc=new Set(pre==='apor'?['a']:pre?['c:'+pre]:[...opts.filter(o=>o.venc).map(o=>o.v)]);
     if(!pre){if(!marc.size&&cs.length)marc.add('c:'+cs[0].id);if(D.socio&&faltaA>0.5)marc.add('a')}
