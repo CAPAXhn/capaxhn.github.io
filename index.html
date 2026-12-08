@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CAPAX</title>
-<!-- app web v2.6 · 07-12-2026 · documentos de Información dentro de la app (visor PDF y descarga, sin Drive) · v2.5: revisión: límite de errores, se actualiza sola, cuota de aportación desde Parámetros · v2.4: la referencia se lee de la foto (servidor) · v2.3: misma imagen se rechaza; referencia opcional pero única · v2.1: aportaciones en revisión, meses que debe y aviso de comprobante repetido · v2.0: opcion B: la app vive en GitHub y llama a Apps Script sin sesion de Google · basada en Index v1.0.40 -->
+<!-- app web v2.7 · 07-12-2026 · inicio en 4 columnas con Ayuda; Info CAPAX con búsqueda, filtros y grupos; documentos más rápidos (precarga, caché del servidor y del teléfono hasta 5 MB) · v2.6: documentos de Información dentro de la app (visor PDF y descarga, sin Drive) · v2.5: revisión: límite de errores, se actualiza sola, cuota de aportación desde Parámetros · v2.4: la referencia se lee de la foto (servidor) · v2.3: misma imagen se rechaza; referencia opcional pero única · v2.1: aportaciones en revisión, meses que debe y aviso de comprobante repetido · v2.0: opcion B: la app vive en GitHub y llama a Apps Script sin sesion de Google · basada en Index v1.0.40 -->
 <base target="_top">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -239,6 +239,17 @@ main{padding-bottom:calc(80px + max(env(safe-area-inset-bottom),var(--sb)) + var
 .pdfv{display:grid;gap:10px;background:var(--bg);margin:0 -18px;padding:12px 10px;min-height:220px;align-content:start}
 .pdfv canvas{display:block;width:100%;height:auto;background:#fff;border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.18)}
 .pdfv .empty,.pdfv .spin{padding:40px 10px;text-align:center}
+.acc.c4{grid-template-columns:repeat(4,1fr);gap:14px 4px}.acc.c4 .ac{font-size:11.5px}.acc.c4 .ac i{width:50px;height:50px;font-size:22px}
+.icq{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--card);margin:6px 0 10px}
+.icq input{border:0;outline:0;padding:10px 0;min-height:44px;background:transparent}.icq input:focus{outline:none}.icq:focus-within{outline:3px solid var(--b)}
+.icf{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 4px}.icf button{all:unset;cursor:pointer;font-size:13px;font-weight:600;padding:6px 12px;border-radius:99px;border:1px solid var(--line)}.icf button[aria-pressed=true]{background:var(--b);border-color:var(--b);color:#fff}
+.icd{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;padding:10px;margin:0 0 8px}.icd>span:nth-child(2){flex:1;min-width:0}.icd b{display:block;font-size:14.5px;line-height:1.3}.icd .meta{display:block}
+.ici{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:19px;flex:none;background:#eef3ff}.ici.ac2{background:#e2f7ec}
+@media(prefers-color-scheme:dark){.ici,.ici.ac2{background:var(--bg)}}
+details.icg{border:1px solid var(--line);border-radius:14px;margin:0 0 8px;overflow:hidden}details.icg>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:10px;cursor:pointer}details.icg>summary::-webkit-details-marker{display:none}details.icg>summary>span:nth-child(2){flex:1;min-width:0}details.icg>summary b{display:block;font-size:14.5px}details.icg>summary .meta{display:block}
+details.icg .icd{border:0;border-top:1px solid var(--line);border-radius:0;margin:0}
+details.icr{border-bottom:1px solid var(--line)}details.icr:last-child{border-bottom:0}details.icr>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:12px 2px;cursor:pointer;font-weight:600;font-size:14.5px}details.icr>summary::-webkit-details-marker{display:none}details.icr>summary>span:nth-child(2){flex:1}details.icr p{margin:0 0 12px 32px;font-size:14px;color:var(--mute)}
+.flecha2{color:var(--mute);font-size:18px;line-height:1;transition:transform .2s}details[open]>summary .flecha2{transform:rotate(180deg)}
 </style>
 </head>
 <body>
@@ -301,7 +312,7 @@ const apCuota=()=>(D&&D.aport&&+D.aport.cuota)||500;
 const apTit=x=>{const k=Math.max(1,Math.ceil(((+x||0)-0.5)/apCuota())),h=new Date(),ms=[];for(let i=k-1;i>=0;i--)ms.push(MES[(h.getMonth()-i+1200)%12]);return k===1?`Aportación de ${ms[0]}`:k===2?`Aportaciones de ${ms[0]} y ${ms[1]}`:`Aportaciones de ${ms[0]} a ${ms[k-1]} (${k} meses)`};
 const API='https://script.google.com/macros/s/AKfycbxHTsdEp53J3-m5paE3B0pgEX1k1MSlM-AkhqA1cK3LCxUo3kRJmuBbWZG6-Dho4yGsVA/exec';
 const run=(fn,...a)=>fetch(API,{method:'POST',credentials:'omit',cache:'no-store',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,args:a})}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(j=>{if(!j||j.ok!==true)throw new Error((j&&j.error)||'Respuesta vacía');return j.r});
-const store={get(){try{return localStorage.getItem('capax-tok')||sessionStorage.getItem('capax-tok')}catch(e){return null}},set(t,rec){try{(rec?localStorage:sessionStorage).setItem('capax-tok',t)}catch(e){}},clear(){try{localStorage.removeItem('capax-tok');sessionStorage.removeItem('capax-tok');localStorage.removeItem('capax-d');sessionStorage.removeItem('capax-d')}catch(e){}},guardarD(d){try{const ls=!!localStorage.getItem('capax-tok');(ls?localStorage:sessionStorage).setItem('capax-d',JSON.stringify({t:Date.now(),d:d}))}catch(e){}},leerD(){try{const g=localStorage.getItem('capax-d')||sessionStorage.getItem('capax-d');if(!g)return null;const o=JSON.parse(g);return o&&o.d&&o.d.persona?o:null}catch(e){return null}}};
+const store={get(){try{return localStorage.getItem('capax-tok')||sessionStorage.getItem('capax-tok')}catch(e){return null}},set(t,rec){try{(rec?localStorage:sessionStorage).setItem('capax-tok',t)}catch(e){}},clear(){try{localStorage.removeItem('capax-tok');sessionStorage.removeItem('capax-tok');localStorage.removeItem('capax-d');sessionStorage.removeItem('capax-d')}catch(e){}try{limpiarDocs()}catch(e){}},guardarD(d){try{const ls=!!localStorage.getItem('capax-tok');(ls?localStorage:sessionStorage).setItem('capax-d',JSON.stringify({t:Date.now(),d:d}))}catch(e){}},leerD(){try{const g=localStorage.getItem('capax-d')||sessionStorage.getItem('capax-d');if(!g)return null;const o=JSON.parse(g);return o&&o.d&&o.d.persona?o:null}catch(e){return null}}};
 let TOK=store.get(),D=null,TEC=null,vista='cuenta',stack=[],pantalla='inicio';
 function toast(t){const el=$('toast');el.textContent=t;el.className='show';clearTimeout(el._t);el._t=setTimeout(()=>el.className='',3500)}
 const ERRV={};let ERRN=0;window.addEventListener('error',e=>{try{const m=String(e.message)+' @'+e.lineno;if(ERRV[m]||ERRN>=5)return;ERRV[m]=1;ERRN++;run('anotarError',TOK,pantalla,m).catch(()=>{})}catch(x){}});
@@ -381,7 +392,7 @@ function vCuenta(){const nom=D.persona.nombre.split(' ')[0],{cs,qs,venc}=proximo
    <div class="tiles">${D.socio?`<button class="tile ${/atras/.test(a.est)?'':'grn'}" data-open="apor"><span>🤝 Aportado</span><b>${L(a.neto)}</b><small>${esc(a.est)}</small></button>`:''}
     <button class="tile ${venc.length?'red':''}" data-open="creds"><span>💰 Debo en créditos</span><b>${L(sal)}</b><small>${cs.length?`${cs.length} en pago · ${venc.length?venc.length+' vencida'+(venc.length>1?'s':''):'al día'}`:D.creditos.length?'Todos pagados':'Sin créditos'}</small></button></div>
    <p class="sec">Accesos</p>
-   <div class="acc">${ac('pagos','🧾','Mis pagos')}${ac('comps','📂','Comprobantes',enRev.length)}${ac('edc','📄','Estado de cuenta')}${D.socio?ac('sol','➕',en?'Mi solicitud':'Solicitar crédito'):''}${ac('calc','🧮','Calculadora')}${D.aval.length?ac('aval','🛡️','Soy aval',avM.length):''}${(D.infoCapax||[]).length?ac('info','ℹ️','Info CAPAX'):''}</div>`}
+   ${(()=>{const it=[ac('pagos','🧾','Mis pagos'),ac('comps','📂','Comprobantes',enRev.length),ac('edc','📄','Estado de cuenta'),D.socio?ac('sol','➕',en?'Mi solicitud':'Solicitar crédito'):'',ac('calc','🧮','Calculadora'),D.aval.length?ac('aval','🛡️','Soy aval',avM.length):'',(D.infoCapax||[]).length?ac('info','ℹ️','Info CAPAX'):'',ac('ayuda','❓','Ayuda')].filter(Boolean);return `<div class="acc${it.length<=6&&it.length%3===0?'':' c4'}">${it.join('')}</div>`})()}`}
 function sheet(k){const a=D.aport,{cs,venc}=proximo();
   if(k==='menu'){const otros=D.roles.filter(x=>!/t.cnica/i.test(x));
     const fila=(at,e,t,der)=>`<button class="mrow" ${at}><span class="mi" aria-hidden="true">${e}</span><span class="mt">${esc(t)}</span>${der||'<span class="chev" aria-hidden="true">›</span>'}</button>`;
@@ -436,8 +447,7 @@ function sheet(k){const a=D.aport,{cs,venc}=proximo();
     <div class="kcr" id="kcRes">${kcRes()}</div>
     ${D.socio?'<button type="button" class="primary" data-open="sol">Ir a solicitar crédito</button>':''}
     <p class="notas" style="padding:0;text-align:center">Cálculo aproximado · Lo confirma el Comité de Crédito</p></div>`]}
-  if(k==='info'){const IC=D.infoCapax||[],docs=IC.filter(r=>r.url),reg=IC.filter(r=>!r.url);
-    return['ℹ️ Información de CAPAX',((docs.length?`<h3 class="sub">Documentos</h3>${docs.map(r=>`<div class="it"><span><b style="white-space:normal">${esc(r.tit)}</b><span class="meta">${esc(r.det||r.tipo)}${r.f&&!String(r.det||'').includes(r.f)?' · '+esc(r.f):''}</span></span><button class="verb" data-doc="${esc(r.url)}" data-tit="${esc(r.tit)}">Ver</button></div>`).join('')}`:'')+(reg.length?`<h3 class="sub">Reglas principales</h3>${reg.map(r=>`<div class="it"><span><b style="white-space:normal">${esc(r.tit)}</b><span class="meta" style="white-space:normal">${esc(r.det||'')}</span></span></div>`).join('')}`:''))||'<p class="empty">Todavía no hay información publicada.</p>']}
+  if(k==='info')return['ℹ️ Información de CAPAX',`<label class="icq"><span aria-hidden="true">🔍</span><input id="icq" type="search" placeholder="Buscar: mora, tasa, acta…" value="${esc(ICQ.q)}" autocomplete="off" enterkeyhint="search" aria-label="Buscar en la información de CAPAX"></label><div class="icf" role="group" aria-label="Filtrar">${[['todo','Todo'],['reg','Reglamentos'],['acta','Actas'],['regla','Reglas']].map(([v,t])=>`<button type="button" data-icf="${v}" aria-pressed="${ICQ.f===v}">${t}</button>`).join('')}</div><div id="icl">${infoLista()}</div>`];
   if(k==='doc'){const d=DOC||{};return[d.tit||'Documento',`<p class="meta" id="docN" style="margin:4px 0 8px">${d.pags?esc(d.pags):'Abriendo…'}</p><div class="pdfv" id="pdfv" aria-live="polite"><p class="spin">Abriendo el documento…</p></div><div class="pie"><button class="primary" id="bDesc" ${d.bytes?'':'hidden'}>⬇️ Descargar PDF</button></div>`]}
   if(k==='comp'||k.startsWith('comp:')){const pre=k.slice(5),hoyF=new Date().toISOString().slice(0,10),opts=cs.map(c=>{const v=c.cuotas.filter(q=>q.est==='Vencida'),n=c.cuotas.find(q=>q.est!=='Pagada');return{v:'c:'+c.id,l:v.length?`${v.length>1?v.length+' cuotas vencidas':'Cuota vencida'} · ${c.id}`:`Cuota${n&&n.n?' '+n.n:''} · ${c.id}`,s:v.length?'incluye mora':n&&n.f?'vence el '+n.f:'',m:v.length?sum(v,q=>q.pagar+q.mora):(n?n.pagar:0),venc:v.length>0}});
     const rvA=apRev(),faltaA=Math.max(0,Math.round((a.debe-rvA)*100)/100);
@@ -482,23 +492,59 @@ function kcRes(){const g=id=>document.getElementById(id),v=g('kcM')?+String(g('k
   return`<div class="cu"><span>Cuota mensual</span><b>${L(c)}</b></div><div class="row"><span>Monto solicitado</span><b>${L(m)}</b></div><div class="row"><span>Comisión ${(tc*100).toFixed(0)}%</span><b>− ${L(co)}</b></div>${ach?`<div class="row"><span>ACH</span><b>− ${L(ach)}</b></div>`:''}<div class="row ok"><span>Recibís en mano</span><b>${L(m-co-ach)}</b></div><div class="row"><span>Total a pagar</span><b>${L(m+ti)}</b></div>${rec?`<p class="notas" style="display:block;padding:0;margin-top:6px">En la solicitud poné <b>${L(m)}</b> como monto.</p>`:''}<details class="mas"><summary>Ver plan de pagos</summary><table class="kpl"><tr><th>#</th><th>Cuota</th><th>Interés</th><th>Capital</th><th>Saldo</th></tr>${tb}</table></details>`}
 document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('#kc')&&e.target.type!=='checkbox'){const x=document.getElementById('kcRes');if(x){const op=x.querySelector('details[open]');x.innerHTML=kcRes();if(op){const d=x.querySelector('details');if(d)d.open=true}}}});
 document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('#kc')){const x=document.getElementById('kcRes');if(x)x.innerHTML=kcRes()}});
-function abrir(k,push=true){const r=sheet(k);if(!r)return;if(push)stack.push(k);$('dT').textContent=r[0];$('dC').innerHTML=r[1];$('dB').hidden=stack.length<2;$('dC').scrollTop=0;if(!dlg.open){bloquear();try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}}sinTeclado();
+function abrir(k,push=true){if(k==='info'&&push&&!dlg.open){ICQ.q='';ICQ.f='todo'}const r=sheet(k);if(!r)return;if(push)stack.push(k);$('dT').textContent=r[0];$('dC').innerHTML=r[1];$('dB').hidden=stack.length<2;$('dC').scrollTop=0;if(!dlg.open){bloquear();try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}}sinTeclado();
   if(k==='doc')cargarDoc();
+  if(k==='info')precargaDocs();
   if(k==='misrep')llamar('verReportes').then(x=>{const el=$('rl');if(el&&x&&x.ok)el.innerHTML=x.reportes.map(r=>`<div class="it"><span>${esc(r.id)} · ${esc(r.f)}<span class="meta" style="white-space:normal">${esc(r.desc)}</span>${r.resp?`<span class="meta" style="white-space:normal">💬 ${esc(r.resp)}</span>`:''}</span>${pill(r.estado)}</div>`).join('')||'<p class="empty">No has reportado nada.</p>'})}
 // v2.6: documentos de Información. El PDF lo entrega el servidor (infoDoc) solo con sesión; se dibuja con pdf.js.
-const DOCS={};let DOC=null;
+// v2.7: búsqueda y filtros; precarga al entrar a Info CAPAX; copia en el teléfono (IndexedDB, solo lo que se abrió, tope 5 MB).
+const DOCS={};let DOC=null;const ICQ={q:'',f:'todo'};
 const PDFJS='https:\/\/cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+const sinT=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const fechaN=s=>{const m=String(s||'').match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);return m?+new Date(+m[3],m[2]-1,+m[1]):0};
+const icTipo=r=>!r.url?'regla':/acta/i.test(r.tipo||'')?'acta':'reg';
+const icEmo=r=>{const t=sinT(r.tit);return /tasa|interes/.test(t)?'📈':/comision/.test(t)?'💸':/mora/.test(t)?'⚠️':/dia|fecha|pago/.test(t)?'📅':/aportac/.test(t)?'🤝':/cancel/.test(t)?'✅':/ingreso/.test(t)?'🎟️':'📌'};
+function infoLista(){const IC=D.infoCapax||[],q=sinT(ICQ.q).trim(),f=ICQ.f;
+  const ok=r=>(f==='todo'||icTipo(r)===f)&&(!q||q.split(/\s+/).every(w=>sinT(r.tit+' '+(r.det||'')+' '+(r.tipo||'')).includes(w)));
+  const V=IC.filter(ok),regs=V.filter(r=>icTipo(r)==='reg'),actas=V.filter(r=>icTipo(r)==='acta').sort((a,b)=>fechaN(b.f)-fechaN(a.f)),rg=V.filter(r=>icTipo(r)==='regla');
+  const doc=(r,c)=>`<div class="icd"><span class="ici${c?' ac2':''}" aria-hidden="true">${c?'👥':'📘'}</span><span><b>${esc(r.tit)}</b><span class="meta">${esc(r.det||r.tipo)}${r.f&&!String(r.det||'').includes(r.f)?' · '+esc(r.f):''}</span></span><button class="verb" data-doc="${esc(r.url)}" data-tit="${esc(r.tit)}">Ver</button></div>`;
+  let h='';
+  if(regs.length||actas.length)h+=`<p class="mg">Documentos</p>${regs.map(r=>doc(r)).join('')}${actas.length?`<details class="icg"${q||f==='acta'?' open':''}><summary><span class="ici ac2" aria-hidden="true">👥</span><span><b>Actas de asamblea</b><span class="meta">${actas.length} acta${actas.length>1?'s':''}${actas[0].f?' · la última '+esc(actas[0].f):''}</span></span><span class="flecha2" aria-hidden="true">⌄</span></summary>${actas.map(r=>doc(r,1)).join('')}</details>`:''}`;
+  if(rg.length)h+=`<p class="mg">Reglas principales</p><div>${rg.map(r=>`<details class="icr"${q?' open':''}><summary><span aria-hidden="true">${icEmo(r)}</span><span>${esc(r.tit)}</span><span class="flecha2" aria-hidden="true">⌄</span></summary><p>${esc(r.det||'')}</p></details>`).join('')}</div>`;
+  return h||`<p class="empty">${q?'No encontramos nada con “'+esc(ICQ.q)+'”.':'Todavía no hay información publicada.'}</p>`}
+function infoRepinta(){const l=$('icl');if(l)l.innerHTML=infoLista()}
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='icq'){ICQ.q=e.target.value;infoRepinta()}});
+const IDB={};
+function idb(){if(!IDB.p)IDB.p=new Promise(ok=>{try{const r=indexedDB.open('capax-docs',1);r.onupgradeneeded=()=>{try{r.result.createObjectStore('d',{keyPath:'url'})}catch(e){}};r.onsuccess=()=>ok(r.result);r.onerror=()=>ok(null);r.onblocked=()=>ok(null)}catch(e){ok(null)}});return IDB.p}
+function idbReq(mode,fn){return idb().then(db=>db?new Promise(ok=>{try{const tx=db.transaction('d',mode),q=fn(tx.objectStore('d'));tx.oncomplete=()=>ok(q?q.result:null);tx.onerror=tx.onabort=()=>ok(null)}catch(e){ok(null)}}):null).catch(()=>null)}
+const idbGet=url=>idbReq('readonly',st=>st.get(url));
+async function idbPut(d){try{if(!d.bytes||d.bytes.length>5e6)return;await idbReq('readwrite',st=>st.put({url:d.url,nombre:d.nombre,mod:d.mod,bytes:d.bytes,n:d.bytes.length,usado:Date.now()}));
+  const all=await idbReq('readonly',st=>st.getAll());if(!all)return;let tot=all.reduce((x,y)=>x+(y.n||0),0);
+  for(const y of all.sort((a,b)=>a.usado-b.usado)){if(tot<=5e6)break;if(y.url===d.url)continue;await idbReq('readwrite',st=>st.delete(y.url));tot-=y.n||0}}catch(e){}}
+function limpiarDocs(){try{for(const k in DOCS)delete DOCS[k];DOC=null;if(IDB.p)IDB.p.then(db=>{try{if(db)db.close()}catch(e){}});IDB.p=null;indexedDB.deleteDatabase('capax-docs')}catch(e){}}
+async function deServidor(d,callado){const r=callado?await run('infoDoc',TOK,d.url,d.mod||0).catch(()=>null):await llamar('infoDoc',d.url,d.mod||0);
+  if(!r||!r.ok||r.igual)return r;const bin=atob(r.b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);d.bytes=u;d.nombre=r.nombre;d.mod=r.mod;d.local=false;return r}
+async function deTelefono(d){if(d.bytes)return;const g=await idbGet(d.url);if(g&&g.bytes&&!d.bytes){d.bytes=g.bytes;d.nombre=g.nombre;d.mod=g.mod;d.local=true}}
+function precargaDocs(){pdfLib().catch(()=>{});const ds=(D.infoCapax||[]).filter(r=>r.url);let i=0;
+  const sig=()=>{if(i>=ds.length)return;const r=ds[i++],d=DOCS[r.url]||(DOCS[r.url]={url:r.url,tit:r.tit});if(d.bytes||d.p)return sig();
+    d.p=(async()=>{await deTelefono(d);if(!d.bytes)await deServidor(d,true)})().catch(()=>{}).then(()=>{d.p=null;sig()})};
+  setTimeout(sig,250)}
 function verDoc(url,tit){DOC=DOCS[url]||(DOCS[url]={url:url,tit:tit||'Documento'});abrir('doc')}
 function pdfLib(){if(window.pdfjsLib)return Promise.resolve(window.pdfjsLib);if(!pdfLib.p)pdfLib.p=new Promise((ok,no)=>{const s=document.createElement('script');s.src=PDFJS+'pdf.min.js';s.onload=()=>{try{window.pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS+'pdf.worker.min.js';ok(window.pdfjsLib)}catch(e){no(e)}};s.onerror=()=>{pdfLib.p=null;no(new Error('pdf.js'))};document.head.appendChild(s)});return pdfLib.p}
 async function cargarDoc(){const d=DOC,el=$('pdfv');if(!d||!el)return;const sigue=()=>DOC===d&&dlg.open&&document.body.contains(el),nada=t=>{if(sigue()){el.innerHTML=`<p class="empty">${esc(t)}</p>`;const m=$('docN');if(m)m.textContent=''}};
   const lib=pdfLib().catch(()=>null);
-  if(!d.bytes){const r=await llamar('infoDoc',d.url);if(!sigue())return;if(!r)return nada('No se pudo traer el documento. Revisá tu conexión y probá de nuevo.');if(!r.ok)return nada(r.msg||'No se pudo abrir el documento.');
-    const bin=atob(r.b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);d.bytes=u;d.nombre=r.nombre}
-  const b=$('bDesc');if(b)b.hidden=false;
+  if(d.p)await d.p;
+  await deTelefono(d);if(!sigue())return;
+  if(!d.bytes){const r=await deServidor(d,false);if(!sigue())return;if(!r)return nada('No se pudo traer el documento. Revisá tu conexión y probá de nuevo.');if(!r.ok)return nada(r.msg||'No se pudo abrir el documento.')}
+  else if(d.local&&!d.rev){d.rev=true;deServidor(d,true).then(r=>{if(r&&r.ok&&!r.igual){idbPut(d);if(DOC===d&&dlg.open&&$('pdfv'))dibujar(d,pdfLib().catch(()=>null))}})}
+  idbPut(d);const b=$('bDesc');if(b)b.hidden=false;
+  await dibujar(d,lib)}
+async function dibujar(d,lib){const el=$('pdfv');if(!el)return;const sigue=()=>DOC===d&&dlg.open&&document.body.contains(el),nada=t=>{if(sigue()){el.innerHTML=`<p class="empty">${esc(t)}</p>`}};
   const P=await lib;if(!sigue())return;if(!P)return nada('No se pudo mostrar aquí. Tocá Descargar PDF para verlo.');
   try{const pdf=await P.getDocument({data:d.bytes.slice()}).promise;if(!sigue())return;d.pags=pdf.numPages===1?'1 página':pdf.numPages+' páginas';const m=$('docN');if(m)m.textContent=d.pags;
-    el.innerHTML='';const w=Math.max(200,el.clientWidth-20),dpr=Math.min(2.5,window.devicePixelRatio||1);
-    for(let p=1;p<=pdf.numPages;p++){const pg=await pdf.getPage(p);if(!sigue())return;const v0=pg.getViewport({scale:1}),v=pg.getViewport({scale:w/v0.width*dpr}),c=document.createElement('canvas');c.width=Math.floor(v.width);c.height=Math.floor(v.height);c.setAttribute('aria-label','Página '+p);el.appendChild(c);await pg.render({canvasContext:c.getContext('2d'),viewport:v}).promise}
+    const w=Math.max(200,el.clientWidth-20),dpr=Math.min(2.5,window.devicePixelRatio||1);let pri=true;
+    for(let p=1;p<=pdf.numPages;p++){const pg=await pdf.getPage(p);if(!sigue())return;const v0=pg.getViewport({scale:1}),v=pg.getViewport({scale:w/v0.width*dpr}),c=document.createElement('canvas');c.width=Math.floor(v.width);c.height=Math.floor(v.height);c.setAttribute('aria-label','Página '+p);
+      await pg.render({canvasContext:c.getContext('2d'),viewport:v}).promise;if(!sigue())return;if(pri){el.innerHTML='';pri=false}el.appendChild(c)}
   }catch(e){nada('No se pudo mostrar aquí. Tocá Descargar PDF para verlo.')}}
 async function bajarDoc(){const d=DOC;if(!d||!d.bytes)return;const nom=d.nombre||'Documento CAPAX.pdf';
   try{const f=new File([d.bytes],nom,{type:'application/pdf'});if(/iPhone|iPad|Android/i.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:nom});return}}catch(e){if(e&&e.name==='AbortError')return}
@@ -511,6 +557,7 @@ function cerrar(){stack=[];try{dlg.close()}catch(e){dlg.removeAttribute('open')}
 $('dX').onclick=cerrar;$('dB').onclick=()=>{stack.pop();abrir(stack[stack.length-1],false)};
 dlg.addEventListener('close',()=>{stack=[];soltar()});
 document.addEventListener('click',async e=>{const dd=e.target.closest('[data-doc]');if(dd){e.preventDefault();verDoc(dd.dataset.doc,dd.dataset.tit);return}
+  const fc=e.target.closest('[data-icf]');if(fc){ICQ.f=fc.dataset.icf;document.querySelectorAll('[data-icf]').forEach(x=>x.setAttribute('aria-pressed',String(x===fc)));infoRepinta();return}
   const o=e.target.closest('[data-open]');if(o){e.preventDefault();if(!dlg.contains(o))stack=[];abrir(o.dataset.open);return}
   const v=e.target.closest('[data-v]');if(v){if(dlg.open)cerrar();vista=v.dataset.v;pintar();window.scrollTo(0,0);return}
   const b=e.target.closest('button');if(!b)return;
