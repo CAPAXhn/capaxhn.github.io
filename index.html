@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CAPAX</title>
-<!-- app web v2.5 · 03-12-2026 · revisión: límite de errores, se actualiza sola, cuota de aportación desde Parámetros · v2.4: la referencia se lee de la foto (servidor) · v2.3: misma imagen se rechaza; referencia opcional pero única · v2.1: aportaciones en revisión, meses que debe y aviso de comprobante repetido · v2.0: opcion B: la app vive en GitHub y llama a Apps Script sin sesion de Google · basada en Index v1.0.40 -->
+<!-- app web v2.6 · 07-12-2026 · documentos de Información dentro de la app (visor PDF y descarga, sin Drive) · v2.5: revisión: límite de errores, se actualiza sola, cuota de aportación desde Parámetros · v2.4: la referencia se lee de la foto (servidor) · v2.3: misma imagen se rechaza; referencia opcional pero única · v2.1: aportaciones en revisión, meses que debe y aviso de comprobante repetido · v2.0: opcion B: la app vive en GitHub y llama a Apps Script sin sesion de Google · basada en Index v1.0.40 -->
 <base target="_top">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -235,6 +235,10 @@ main{padding-bottom:calc(80px + max(env(safe-area-inset-bottom),var(--sb)) + var
 #lg.pulso{animation:pulso 1.6s ease-in-out infinite}
 @keyframes pulso{50%{opacity:.55;transform:scale(.97)}}
 @media(prefers-reduced-motion:reduce){.go #xg,.go #dot,.go .L,#lg.pulso{animation:none!important;opacity:1!important;transform:none!important}}
+.verb{all:unset;cursor:pointer;flex:none;align-self:center;background:var(--b);color:#fff;font-weight:600;font-size:13px;border-radius:9px;padding:7px 14px}
+.pdfv{display:grid;gap:10px;background:var(--bg);margin:0 -18px;padding:12px 10px;min-height:220px;align-content:start}
+.pdfv canvas{display:block;width:100%;height:auto;background:#fff;border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.pdfv .empty,.pdfv .spin{padding:40px 10px;text-align:center}
 </style>
 </head>
 <body>
@@ -377,7 +381,7 @@ function vCuenta(){const nom=D.persona.nombre.split(' ')[0],{cs,qs,venc}=proximo
    <div class="tiles">${D.socio?`<button class="tile ${/atras/.test(a.est)?'':'grn'}" data-open="apor"><span>🤝 Aportado</span><b>${L(a.neto)}</b><small>${esc(a.est)}</small></button>`:''}
     <button class="tile ${venc.length?'red':''}" data-open="creds"><span>💰 Debo en créditos</span><b>${L(sal)}</b><small>${cs.length?`${cs.length} en pago · ${venc.length?venc.length+' vencida'+(venc.length>1?'s':''):'al día'}`:D.creditos.length?'Todos pagados':'Sin créditos'}</small></button></div>
    <p class="sec">Accesos</p>
-   <div class="acc">${ac('pagos','🧾','Mis pagos')}${ac('comps','📂','Comprobantes',enRev.length)}${ac('edc','📄','Estado de cuenta')}${D.socio?ac('sol','➕',en?'Mi solicitud':'Solicitar crédito'):''}${ac('calc','🧮','Calculadora')}${D.aval.length?ac('aval','🛡️','Soy aval',avM.length):''}${D.info.length?ac('info','ℹ️','Info CAPAX'):''}</div>`}
+   <div class="acc">${ac('pagos','🧾','Mis pagos')}${ac('comps','📂','Comprobantes',enRev.length)}${ac('edc','📄','Estado de cuenta')}${D.socio?ac('sol','➕',en?'Mi solicitud':'Solicitar crédito'):''}${ac('calc','🧮','Calculadora')}${D.aval.length?ac('aval','🛡️','Soy aval',avM.length):''}${(D.infoCapax||[]).length?ac('info','ℹ️','Info CAPAX'):''}</div>`}
 function sheet(k){const a=D.aport,{cs,venc}=proximo();
   if(k==='menu'){const otros=D.roles.filter(x=>!/t.cnica/i.test(x));
     const fila=(at,e,t,der)=>`<button class="mrow" ${at}><span class="mi" aria-hidden="true">${e}</span><span class="mt">${esc(t)}</span>${der||'<span class="chev" aria-hidden="true">›</span>'}</button>`;
@@ -432,7 +436,9 @@ function sheet(k){const a=D.aport,{cs,venc}=proximo();
     <div class="kcr" id="kcRes">${kcRes()}</div>
     ${D.socio?'<button type="button" class="primary" data-open="sol">Ir a solicitar crédito</button>':''}
     <p class="notas" style="padding:0;text-align:center">Cálculo aproximado · Lo confirma el Comité de Crédito</p></div>`]}
-  if(k==='info')return['ℹ️ Información de CAPAX',D.info.map(r=>`<div class="it"><span><b>${esc(r.tit)}</b><span class="meta">${esc(r.tipo)}${r.f?' · '+esc(r.f):''}</span><span class="meta" style="white-space:normal">${esc(r.det||'')}</span>${r.url?`<a class="lnk" href="${esc(r.url)}" target="_blank" rel="noopener">Abrir ↗</a>`:''}</span></div>`).join('')];
+  if(k==='info'){const IC=D.infoCapax||[],docs=IC.filter(r=>r.url),reg=IC.filter(r=>!r.url);
+    return['ℹ️ Información de CAPAX',((docs.length?`<h3 class="sub">Documentos</h3>${docs.map(r=>`<div class="it"><span><b style="white-space:normal">${esc(r.tit)}</b><span class="meta">${esc(r.det||r.tipo)}${r.f&&!String(r.det||'').includes(r.f)?' · '+esc(r.f):''}</span></span><button class="verb" data-doc="${esc(r.url)}" data-tit="${esc(r.tit)}">Ver</button></div>`).join('')}`:'')+(reg.length?`<h3 class="sub">Reglas principales</h3>${reg.map(r=>`<div class="it"><span><b style="white-space:normal">${esc(r.tit)}</b><span class="meta" style="white-space:normal">${esc(r.det||'')}</span></span></div>`).join('')}`:''))||'<p class="empty">Todavía no hay información publicada.</p>']}
+  if(k==='doc'){const d=DOC||{};return[d.tit||'Documento',`<p class="meta" id="docN" style="margin:4px 0 8px">${d.pags?esc(d.pags):'Abriendo…'}</p><div class="pdfv" id="pdfv" aria-live="polite"><p class="spin">Abriendo el documento…</p></div><div class="pie"><button class="primary" id="bDesc" ${d.bytes?'':'hidden'}>⬇️ Descargar PDF</button></div>`]}
   if(k==='comp'||k.startsWith('comp:')){const pre=k.slice(5),hoyF=new Date().toISOString().slice(0,10),opts=cs.map(c=>{const v=c.cuotas.filter(q=>q.est==='Vencida'),n=c.cuotas.find(q=>q.est!=='Pagada');return{v:'c:'+c.id,l:v.length?`${v.length>1?v.length+' cuotas vencidas':'Cuota vencida'} · ${c.id}`:`Cuota${n&&n.n?' '+n.n:''} · ${c.id}`,s:v.length?'incluye mora':n&&n.f?'vence el '+n.f:'',m:v.length?sum(v,q=>q.pagar+q.mora):(n?n.pagar:0),venc:v.length>0}});
     const rvA=apRev(),faltaA=Math.max(0,Math.round((a.debe-rvA)*100)/100);
     if(D.socio){opts.push({v:'a',l:faltaA>0.5?apTit(faltaA):`Aportación de ${MES[new Date().getMonth()]}`,s:(rvA>0.5?`ya enviaste ${L(rvA)} (en revisión)`:'')+(faltaA>0.5&&rvA<0.5?a.est:''),m:faltaA>0.5?faltaA:apCuota()});opts.push({v:'x',l:'Aportación extraordinaria',s:'voluntaria',m:0})}
@@ -477,7 +483,26 @@ function kcRes(){const g=id=>document.getElementById(id),v=g('kcM')?+String(g('k
 document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('#kc')&&e.target.type!=='checkbox'){const x=document.getElementById('kcRes');if(x){const op=x.querySelector('details[open]');x.innerHTML=kcRes();if(op){const d=x.querySelector('details');if(d)d.open=true}}}});
 document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('#kc')){const x=document.getElementById('kcRes');if(x)x.innerHTML=kcRes()}});
 function abrir(k,push=true){const r=sheet(k);if(!r)return;if(push)stack.push(k);$('dT').textContent=r[0];$('dC').innerHTML=r[1];$('dB').hidden=stack.length<2;$('dC').scrollTop=0;if(!dlg.open){bloquear();try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}}sinTeclado();
+  if(k==='doc')cargarDoc();
   if(k==='misrep')llamar('verReportes').then(x=>{const el=$('rl');if(el&&x&&x.ok)el.innerHTML=x.reportes.map(r=>`<div class="it"><span>${esc(r.id)} · ${esc(r.f)}<span class="meta" style="white-space:normal">${esc(r.desc)}</span>${r.resp?`<span class="meta" style="white-space:normal">💬 ${esc(r.resp)}</span>`:''}</span>${pill(r.estado)}</div>`).join('')||'<p class="empty">No has reportado nada.</p>'})}
+// v2.6: documentos de Información. El PDF lo entrega el servidor (infoDoc) solo con sesión; se dibuja con pdf.js.
+const DOCS={};let DOC=null;
+const PDFJS='https:\/\/cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+function verDoc(url,tit){DOC=DOCS[url]||(DOCS[url]={url:url,tit:tit||'Documento'});abrir('doc')}
+function pdfLib(){if(window.pdfjsLib)return Promise.resolve(window.pdfjsLib);if(!pdfLib.p)pdfLib.p=new Promise((ok,no)=>{const s=document.createElement('script');s.src=PDFJS+'pdf.min.js';s.onload=()=>{try{window.pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS+'pdf.worker.min.js';ok(window.pdfjsLib)}catch(e){no(e)}};s.onerror=()=>{pdfLib.p=null;no(new Error('pdf.js'))};document.head.appendChild(s)});return pdfLib.p}
+async function cargarDoc(){const d=DOC,el=$('pdfv');if(!d||!el)return;const sigue=()=>DOC===d&&dlg.open&&document.body.contains(el),nada=t=>{if(sigue()){el.innerHTML=`<p class="empty">${esc(t)}</p>`;const m=$('docN');if(m)m.textContent=''}};
+  const lib=pdfLib().catch(()=>null);
+  if(!d.bytes){const r=await llamar('infoDoc',d.url);if(!sigue())return;if(!r)return nada('No se pudo traer el documento. Revisá tu conexión y probá de nuevo.');if(!r.ok)return nada(r.msg||'No se pudo abrir el documento.');
+    const bin=atob(r.b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);d.bytes=u;d.nombre=r.nombre}
+  const b=$('bDesc');if(b)b.hidden=false;
+  const P=await lib;if(!sigue())return;if(!P)return nada('No se pudo mostrar aquí. Tocá Descargar PDF para verlo.');
+  try{const pdf=await P.getDocument({data:d.bytes.slice()}).promise;if(!sigue())return;d.pags=pdf.numPages===1?'1 página':pdf.numPages+' páginas';const m=$('docN');if(m)m.textContent=d.pags;
+    el.innerHTML='';const w=Math.max(200,el.clientWidth-20),dpr=Math.min(2.5,window.devicePixelRatio||1);
+    for(let p=1;p<=pdf.numPages;p++){const pg=await pdf.getPage(p);if(!sigue())return;const v0=pg.getViewport({scale:1}),v=pg.getViewport({scale:w/v0.width*dpr}),c=document.createElement('canvas');c.width=Math.floor(v.width);c.height=Math.floor(v.height);c.setAttribute('aria-label','Página '+p);el.appendChild(c);await pg.render({canvasContext:c.getContext('2d'),viewport:v}).promise}
+  }catch(e){nada('No se pudo mostrar aquí. Tocá Descargar PDF para verlo.')}}
+async function bajarDoc(){const d=DOC;if(!d||!d.bytes)return;const nom=d.nombre||'Documento CAPAX.pdf';
+  try{const f=new File([d.bytes],nom,{type:'application/pdf'});if(/iPhone|iPad|Android/i.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:nom});return}}catch(e){if(e&&e.name==='AbortError')return}
+  const u=URL.createObjectURL(new Blob([d.bytes],{type:'application/pdf'})),a=document.createElement('a');a.href=u;a.download=nom;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
 let scrollY0=0;
 function bloquear(){if(document.body.classList.contains('lock'))return;scrollY0=window.scrollY||0;document.body.style.top=(-scrollY0)+'px';document.body.classList.add('lock')}
 function soltar(){if(!document.body.classList.contains('lock'))return;document.body.classList.remove('lock');document.body.style.top='';window.scrollTo(0,scrollY0)}
@@ -485,11 +510,13 @@ function sinTeclado(){const f=()=>{const a=document.activeElement;if(a&&a!==docu
 function cerrar(){stack=[];try{dlg.close()}catch(e){dlg.removeAttribute('open')}soltar();pantalla=vista}
 $('dX').onclick=cerrar;$('dB').onclick=()=>{stack.pop();abrir(stack[stack.length-1],false)};
 dlg.addEventListener('close',()=>{stack=[];soltar()});
-document.addEventListener('click',async e=>{const o=e.target.closest('[data-open]');if(o){e.preventDefault();if(!dlg.contains(o))stack=[];abrir(o.dataset.open);return}
+document.addEventListener('click',async e=>{const dd=e.target.closest('[data-doc]');if(dd){e.preventDefault();verDoc(dd.dataset.doc,dd.dataset.tit);return}
+  const o=e.target.closest('[data-open]');if(o){e.preventDefault();if(!dlg.contains(o))stack=[];abrir(o.dataset.open);return}
   const v=e.target.closest('[data-v]');if(v){if(dlg.open)cerrar();vista=v.dataset.v;pintar();window.scrollTo(0,0);return}
   const b=e.target.closest('button');if(!b)return;
   if(b.id==='bSal'){const tk=TOK;store.clear();TOK=null;D=null;cerrar();login('entrar');window.scrollTo(0,0);setTimeout(()=>{run('salir',tk).catch(()=>{})},50);return}
   if(b.id==='bRel'){cerrar();cargar(true);return}
+  if(b.id==='bDesc'){bajarDoc();return}
   if(b.id==='bPrint'){try{window.print()}catch(x){toast('Usá el menú del navegador para imprimir.')}return}
   if(b.id==='bComp')return enviarComp(b);if(b.id==='bRep')return enviarRep(b);
   if(b.dataset.ta)return tecAcc(b)});
