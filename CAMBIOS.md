@@ -2,6 +2,8 @@
 
 Antes iba dentro de index.html y se bajaba en cada teléfono.
 
+v3.04 · 25-12-2026 · Tesorería → Registrar gasto: monto primero, tipo con un toque, lo opcional plegado y botón fijo que dice qué falta.
+
 v3.03 · 25-12-2026 · Mis créditos: el botón Actualizar vuelve a su lugar (el estilo se había borrado en la v2.80).
 
 v3.02 · 25-12-2026 · Actualizar: la X ya no sale sobre la animación de entrada; al terminar la pantalla no brinca; el texto ya no se ve cortado y la cápsula no pisa el saludo.
