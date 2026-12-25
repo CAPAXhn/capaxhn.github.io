@@ -2,6 +2,8 @@
 
 Antes iba dentro de index.html y se bajaba en cada teléfono.
 
+v3.03 · 25-12-2026 · Mis créditos: el botón Actualizar vuelve a su lugar (el estilo se había borrado en la v2.80).
+
 v3.02 · 25-12-2026 · Actualizar: la X ya no sale sobre la animación de entrada; al terminar la pantalla no brinca; el texto ya no se ve cortado y la cápsula no pisa el saludo.
 
 v3.01 · 25-12-2026 · Actualizar: la cápsula lleva la X de CAPAX; mientras carga sale solo la X con el punto rebotando y al terminar se abre y dice «Actualizado».
