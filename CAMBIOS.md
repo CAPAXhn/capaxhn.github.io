@@ -2,6 +2,8 @@
 
 Antes iba dentro de index.html y se bajaba en cada teléfono.
 
+v3.01 · 25-12-2026 · Actualizar: la cápsula lleva la X de CAPAX; mientras carga sale solo la X con el punto rebotando y al terminar se abre y dice «Actualizado».
+
 v3.00 · 25-12-2026 · Abre con una sola consulta al servidor (con "Velocidad" 1.0.96). Este historial sale de index.html.
 
 v2.99.1 · 25-12-2026 · Actualizar: un solo aviso arriba, siempre al frente (también sobre las ventanas); pasa de «Actualizando…» a «Actualizado» y ya no sale el cuadro de abajo.

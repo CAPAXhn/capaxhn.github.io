@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover, shrink-to-fit=no">
 <title>CAPAX</title>
-<!-- app web v3.00 · 25-12-2026 · Abre con una sola consulta al servidor (con "Velocidad" 1.0.96). El historial de versiones está en CAMBIOS.md -->
+<!-- app web v3.01 · 25-12-2026 · Actualizar: la cápsula lleva la X de CAPAX. El historial de versiones está en CAMBIOS.md -->
 <base target="_top">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -326,12 +326,15 @@ dialog.swd>.dh,dialog.swd>#dC{position:relative;z-index:1;background:var(--card)
 @media(prefers-color-scheme:dark){.dti,.ici,.cb,.mrow .mi{color:#7d9dff}.mcar{background:#1a2a3e}.mcar .mcr{border-color:#24406a}.mct{background:#123322;color:#3fd88b}}.ac i{color:#2864FF}.ac i.v{background:#e2f7ec;border-color:#c6ecd7;color:#00894a}
 @media(prefers-color-scheme:dark){.ac i{color:#7d9dff}.ac i.v{background:var(--card);border-color:var(--line);color:#3fd88b}}
 .tile small{font-size:13px}
-#upd{position:fixed;left:50%;top:calc(70px + env(safe-area-inset-top));transform:translate(-50%,-14px);opacity:0;right:auto;bottom:auto;margin:0;width:max-content;max-width:calc(100vw - 28px);box-sizing:border-box;overflow:visible;z-index:55;display:flex;align-items:center;gap:8px;background:var(--card);color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:6px 14px;font:600 13px/1.35 Inter,system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.18);transition:opacity .2s,transform .25s cubic-bezier(.3,1.4,.5,1),background-color .2s,border-color .2s,color .2s;pointer-events:none}
-#upd[popover]:not(:popover-open){display:none}#upd.ok{background:color-mix(in srgb,var(--g) 14%,var(--card));border-color:var(--g);color:var(--gd)}#upd.er{background:color-mix(in srgb,var(--amb) 14%,var(--card));border-color:var(--amb);color:var(--amb);pointer-events:auto;cursor:pointer;min-height:44px}#upd.er .ud{display:none}
-#upd.ok .ud{animation:none;width:6px;height:11px;border-radius:0;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px);margin:0 3px}
-#vista{transition:margin-top .25s ease}html.updb #vista{margin-top:38px}@media(prefers-reduced-motion:reduce){#upd,#vista{transition:none}}
-#upd.on{opacity:1;transform:translate(-50%,0)}#upd .ud{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--g);animation:gira .8s linear infinite}@keyframes gira{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){#upd .ud{animation:none}}
+#upd{position:fixed;left:50%;top:calc(70px + env(safe-area-inset-top));transform:translate(-50%,-14px);opacity:0;right:auto;bottom:auto;margin:0;width:max-content;max-width:calc(100vw - 28px);box-sizing:border-box;overflow:visible;z-index:55;display:flex;align-items:center;gap:0;min-height:38px;background:var(--card);color:var(--mute);border:1px solid var(--line);border-radius:22px;padding:6px;font:600 13.5px/1.35 Inter,system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.18);transition:opacity .2s,transform .25s cubic-bezier(.3,1.4,.5,1),background-color .2s,border-color .2s,color .2s;pointer-events:none}
+#upd[popover]:not(:popover-open){display:none}#upd.ok{background:color-mix(in srgb,var(--g) 14%,var(--card));border-color:var(--g);color:var(--gd)}#upd.er{background:color-mix(in srgb,var(--amb) 14%,var(--card));border-color:var(--amb);color:var(--amb);pointer-events:auto;cursor:pointer;min-height:44px}
+#upd svg{width:24px;height:24px;overflow:visible;flex:none}#upd svg *{transform-box:fill-box;transform-origin:center}#upd .ux{fill:#2864FF;transform-origin:bottom;transition:fill .2s}#upd .up{fill:#00BF63;transition:fill .2s,transform .4s cubic-bezier(.5,0,.8,1.3)}@media(prefers-color-scheme:dark){#upd .ux{fill:#5b87ff}}
+#upd .udt{overflow:hidden;white-space:nowrap;max-width:calc(100vw - 84px);margin:0 8px 0 9px;transition:max-width .35s ease,margin .35s ease}#upd.car .udt{max-width:0;margin:0}#upd.ok .udt{max-width:170px}#upd.er .udt{white-space:normal;transition:none}
+#upd.car .up{animation:updr .8s infinite}#upd.car .ux{animation:upda .8s infinite}#upd.ok .up{animation:updj .55s}#upd.er .ux{fill:#8d9a93}#upd.er .up{fill:var(--amb);transform:translate(70px,125px)}
+@keyframes updr{0%,100%{transform:scale(1.25,.75)}12%{transform:none}50%{transform:translateY(-52px)}}@keyframes upda{0%,100%{transform:scale(1.07,.9)}14%,80%{transform:none}}@keyframes updj{40%{transform:translateY(-70px)}75%{transform:scale(1.3,.7)}}
+#vista{transition:margin-top .25s ease}html.updb #vista{margin-top:44px}@media(prefers-reduced-motion:reduce){#upd,#vista{transition:none}}
+#upd.on{opacity:1;transform:translate(-50%,0)}@keyframes gira{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#upd svg *{animation:none!important;transition:none!important}#upd .udt,#upd.car .udt{max-width:calc(100vw - 84px);margin:0 8px 0 9px;transition:none}}
 .mvf{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 4px}.mvf button{all:unset;cursor:pointer;font-size:13px;font-weight:600;padding:6px 12px;border-radius:99px;border:1px solid var(--line)}.mvf button[aria-pressed=true]{background:var(--b);border-color:var(--b);color:#fff}
 .mvm{font:600 12px Inter,sans-serif;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;margin:14px 2px 4px}
 .mv{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;padding:10px 2px;border-bottom:1px solid var(--line)}.mv[data-open]{cursor:pointer}
@@ -834,14 +837,14 @@ function cpPasos(id){const xs=(D.comprobantes||[]).filter(c=>(c.dep||c.id)===id)
     ${e==='Rechazado'?'<div class="btns"><button class="primary" data-open="comp">Subir otro comprobante</button></div>':''}`]}
 // v2.99.1: un solo aviso, siempre al frente. Con una ventana abierta vive dentro de ella (si no, el teléfono lo deja detrás y no se puede tocar).
 let updT=0;
-function updEl(){let el=$('upd');if(!el){el=document.createElement('div');el.id='upd';el.setAttribute('role','status');el.innerHTML='<span class="ud" aria-hidden="true"></span><span class="udt"></span>';if('showPopover' in el)el.setAttribute('popover','manual');document.body.appendChild(el);
+function updEl(){let el=$('upd');if(!el){el=document.createElement('div');el.id='upd';el.setAttribute('role','status');el.innerHTML='<svg viewBox="945 390 200 195" aria-hidden="true"><path class="ux" d="M955 453L1008 453L1045 489L1082 453L1135 453L1070 514L1135 578L1082 578L1045 540L1009 578L955 578L1020 514Z"/><circle class="up" cx="1045" cy="426" r="27"/></svg><span class="udt"></span>';if('showPopover' in el)el.setAttribute('popover','manual');document.body.appendChild(el);
   el.addEventListener('click',e=>{if(!el.classList.contains('er'))return;e.stopPropagation();updQuita();cargar(true)})}return el}
 function updSube(){const el=$('upd');if(!el||!el.classList.contains('on'))return;const p=dlg.open?dlg:document.body;try{if(el.parentNode!==p)p.appendChild(el);if(el.showPopover){if(el.matches(':popover-open'))el.hidePopover();el.showPopover()}}catch(e){}}
-function updPon(t,c){const el=updEl(),ya=el.classList.contains('on');clearTimeout(updT);el.querySelector('.udt').textContent=t;el.classList.toggle('ok',c==='ok');el.classList.toggle('er',c==='er');
+function updPon(t,c){const el=updEl(),ya=el.classList.contains('on');clearTimeout(updT);el.querySelector('.udt').textContent=t;el.classList.toggle('car',!c&&t==='Actualizando…');el.classList.toggle('ok',c==='ok');el.classList.toggle('er',c==='er');
   if(!ya){try{const p=dlg.open?dlg:document.body;if(el.parentNode!==p)p.appendChild(el);if(el.showPopover&&!el.matches(':popover-open'))el.showPopover()}catch(e){}void el.offsetWidth;el.classList.add('on')}
   if(!dlg.open&&window.scrollY<5)document.documentElement.classList.add('updb')}
 function updQuita(){const el=$('upd');clearTimeout(updT);document.documentElement.classList.remove('updb');if(!el)return;el.classList.remove('on','er');updT=setTimeout(()=>{el.classList.remove('ok');try{if(el.hidePopover)el.hidePopover()}catch(e){}},260)}
-function updFin(t,mal){updPon(t||'Actualizado',mal?'er':'ok');updT=setTimeout(updQuita,mal?6000:1600)}
+function updFin(t,mal){updPon(t||'Actualizado',mal?'er':'ok');updT=setTimeout(updQuita,mal?6000:2000)}
 function upd(on,t){const el=$('upd');if(on)return updPon(t||'Actualizando…');if(el&&el.classList.contains('on')&&!el.classList.contains('ok')&&!el.classList.contains('er'))updQuita()}
 {const a=dlg.showModal,c=dlg.close;dlg.showModal=function(){const r=a.apply(this,arguments);updSube();return r};dlg.close=function(){const r=c.apply(this,arguments);updSube();return r};dlg.addEventListener('close',updSube)}
 (function(){let y0=null,listo=false,act=false;
