@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover, shrink-to-fit=no">
 <title>CAPAX</title>
-<!-- app web v3.04 · 25-12-2026 · Registrar gasto: monto primero, tipo con un toque y botón fijo que dice qué falta. El historial de versiones está en CAMBIOS.md -->
+<!-- app web v3.05 · 25-12-2026 · Registrar ingreso con el mismo diseño de Registrar gasto. El historial de versiones está en CAMBIOS.md -->
 <base target="_top">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1268,7 +1268,7 @@ function tesSheet(k){if(!TES)return null;const Li=TES.comps||[];
    <p class="tleg"><span class="d g"></span>cobrado ${Math.round(pc)} % · <span class="d a"></span>en revisión ${Math.round(pr)} %</p>
    <div class="tmr" style="margin-top:6px"><span>Falta cobrar</span><b class="trd">${L(Math.max(0,C.esperado-C.cobrado))}</b></div></div>
    <p class="note">Cuotas que vencen este mes (al ${esc(TES.hoy.slice(0,5))}). En revisión = comprobantes de cuotas que todavía no se confirman.</p><div class="tqb"><button class="ghost" data-open="q:cob">Ir a Cobros</button></div>`,'l-calendar-event']}
-  if(k.startsWith('r:')){const h=trForm(k.slice(2))||trForm3(k.slice(2));if(h==null)return null;setTimeout(trVer,0);const T={pago:['Pago de crédito','l-cash-banknote'],apor:['Aportación','l-pig-money'],dep:['Depositar efectivo','l-building-bank'],ing:['Otros ingresos','l-plus'],des:['Desembolsar crédito','l-send'],gas:['Registrar gasto','l-minus'],dok:['Crédito desembolsado','l-circle-check']}[k.slice(2)];return[T[0],h,T[1]]}
+  if(k.startsWith('r:')){const h=trForm(k.slice(2))||trForm3(k.slice(2));if(h==null)return null;setTimeout(trVer,0);const T={pago:['Pago de crédito','l-cash-banknote'],apor:['Aportación','l-pig-money'],dep:['Depositar efectivo','l-building-bank'],ing:['Registrar ingreso','l-plus'],des:['Desembolsar crédito','l-send'],gas:['Registrar gasto','l-minus'],dok:['Crédito desembolsado','l-circle-check']}[k.slice(2)];return[T[0],h,T[1]]}
   if(k==='prox'){const P=TES.prox;return[`Vencen el ${P.f.slice(0,5)}`,P.lista.map(q=>`<div class="tmv"><span><b>${esc(q.nombre)}</b><span class="meta">${esc(q.cr)} · cuota ${q.n} · ${L(q.monto)}</span></span>${tesWa(q.tel,`Hola ${tesNom(q.nombre)}, te recordamos que el ${P.f} vence la cuota ${q.n} de tu crédito ${q.cr} por ${L(q.monto).replace(/ /g,' ')}. Caja de Ahorro y Crédito CAPAX.`)}</div>`).join('')+'<p class="note">El mensaje se abre listo en WhatsApp; vos lo enviás.</p>','l-calendar-event']}
   if(k==='aprob')return['Desembolsos aprobados',TES.aprob.map(a=>`<div class="tmv" data-open="x:enc:${esc(a.id)}" style="cursor:pointer"><span><b>${esc(a.nombre)}</b><span class="meta">${esc(a.id)} · ${esc(a.plazo||'')} meses · encargado ${esc(a.enc&&a.enc.pid?tesNom(a.enc.nombre):'sin definir')}</span><span class="meta ${(a.faltan||[]).length?'trd':'tgrn'}">${(a.faltan||[]).length?'Falta '+esc(a.faltan.join(', ')):'Listo para desembolsar'}</span></span><b>${L(a.monto)}</b></div>`).join('')+'<p class="note">Tocá uno para ver lo que falta, el expediente y quién es el encargado.</p>','l-send'];
   if(k==='efe')return['Efectivo por depositar',`<div class="tmon"><span class="tml">Por depositar</span><b class="tmb">${L(TES.dinero.efectivo)}</b></div><p class="note">Registrar el depósito viene en la parte 2.</p>`,'l-cash-banknote'];
@@ -1881,7 +1881,7 @@ document.addEventListener('click',async e=>{const f=e.target.closest('[data-tesf
 
 // ===================== Tesorería parte 2 (v2.34 · 08/12/2026): Registrar a mano =====================
 // Pago de crédito, aportación, depositar efectivo y otros ingresos. El reparto se ve antes de guardar; el servidor lo vuelve a calcular.
-const TRF={medio:'Depósito en Chorotega',tipoAp:'Ordinaria',cat:'Intereses bancarios'};
+const TRF={medio:'Depósito en Chorotega',tipoAp:'Ordinaria',cat:''};
 const TMED=[['Depósito en Chorotega','Depósito'],['ACH / transferencia','ACH'],['Efectivo','Efectivo']];
 function trHoy(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function trFecha(v){const m=String(v||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?{t:new Date(+m[1],+m[2]-1,+m[3]).getTime(),s:m[3]+'/'+m[2]+'/'+m[1]}:null}
@@ -1900,11 +1900,7 @@ function trForm(k){const C=TES.creditos||[],S=TES.socios||[];
      <div class="trp"><div class="tmr"><span>Total a depositar</span><b id="trT"></b></div></div>
      ${fld('Fecha del depósito',`<input id="trD" type="date" value="${trHoy()}" max="${trHoy()}">`)}${fld('Referencia (opcional)','<input id="trR" inputmode="numeric" autocomplete="off">')}<div><p class="trl">Comprobante del depósito</p><input id="trF" type="file" accept="image/*,application/pdf"></div></div>
      <p class="note">Entra a Caja (una línea por categoría) y deja de salir como pendiente.</p><p class="msg" id="fm" role="status"></p><div class="btns"><button class="primary" data-tesr="deposito">Registrar depósito</button></div>`}
-  if(k==='ing'){if(TRF.medio===OTRO)TRF.medio='Depósito en Chorotega';const I=TES.ingresos||[],soc=/Cuota de ingreso|Financiamiento/.test(TRF.cat);
-    return`<div class="trfm" id="trf" data-t="ingreso"><div><p class="trl">Tipo</p>${trSeg('cat',I.map(x=>[x,x==='Intereses bancarios'?'Intereses del banco':x==='Financiamiento interno recibido'?'Financ. interno':x]))}</div>
-     <div data-sh="soc"${soc?'':' hidden'}>${fld('Socio',`<select id="trS">${S.map(s=>`<option value="${esc(s.pid)}">${esc(s.nombre)} · ${esc(s.pid)}</option>`).join('')}</select>`)}</div>
-     ${fld('Monto','<input id="trM" inputmode="decimal" autocomplete="off" placeholder="0.00">')}${fld('Descripción','<input id="trX" maxlength="200" autocomplete="off" placeholder="Nota de crédito por plazo fijo">')}
-     <div><p class="trl">Cómo entró</p>${trSeg('medio',TMED)}</div>${trComun(true,true)}</div><p class="msg" id="fm" role="status"></p><div class="btns"><button class="primary" data-tesr="ingreso">Registrar ingreso</button></div>`}
+  if(k==='ing'){setTimeout(inVer,0);return inForm()}
   return null}
 // Reparto previo (igual que el servidor: mora a la fecha → interés → capital, de la cuota más vieja a la más nueva).
 function trReparto(c,monto,ft){const g=+(TES.par&&TES.par.gracia)||0,mu=+(TES.par&&TES.par.mult)||1,tope=+TES.tope||1,r2=x=>Math.round(x*100)/100;let A=r2(monto);const out=[];
@@ -1919,7 +1915,8 @@ function trVer(){const f=$('trf');if(!f)return;if(f.dataset.t==='gas'){gaVer();r
     const P=$('trP');if(!P)return;if(!M){P.innerHTML='<p class="meta" style="margin:0">Escribí el monto para ver cómo se reparte.</p>';return}const fd=trFecha(($('trD')||{}).value);const r=trReparto(c,M,fd?fd.t:Date.now());
     P.innerHTML=`<p class="meta" style="margin:0 0 4px">Así se reparte</p>${r.f.map(x=>`<div class="tmr"><span>Cuota ${x.n}${x.d?` · ${x.d} día${x.d===1?'':'s'} de atraso`:''}</span><b>${L(x.m+x.i+x.k)}</b></div><p class="trep">${x.m?'mora '+L(x.m)+' · ':''}interés ${L(x.i)} · capital ${L(x.k)}${x.falta>0.004?` · <b class="tam">faltan ${L(x.falta)}</b>`:''}</p>`).join('')}${r.sobra>0.004?`<div class="tmr"><span>Redondeo / adicional</span><b>${L(r.sobra)}</b></div>`:''}`}
   if(t==='apor'){const s=(TES.socios||[]).find(x=>x.pid===($('trS')||{}).value),si=$('trSi');if(s&&si)si.textContent=s.est+(s.debe?' · le falta '+L(s.debe).replace(/ /g,' ')+' para estar al día este mes':'');const m=$('trM');if(s&&m&&!m.value&&!m.dataset.toc&&TRF.tipoAp==='Ordinaria'&&s.debe)m.placeholder=String(s.debe.toFixed(2))}
-  if(t==='dep'){let s=0;document.querySelectorAll('#dC .trc:checked').forEach(x=>s+=+x.dataset.m);const e=$('trT');if(e)e.textContent=L(s)}}
+  if(t==='dep'){let s=0;document.querySelectorAll('#dC .trc:checked').forEach(x=>s+=+x.dataset.m);const e=$('trT');if(e)e.textContent=L(s)}
+  if(t==='ingreso')inVer(true)}
 document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('#trf')){if(e.target.id==='trM')e.target.dataset.toc='1';trVer()}});
 document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('#trf'))trVer()});
 document.addEventListener('click',async e=>{const sg=e.target.closest('[data-trs]');if(sg){TRF[sg.dataset.trs]=sg.dataset.val;sg.parentNode.querySelectorAll('button').forEach(b=>{const on=b===sg;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});trVer();return}
@@ -2422,7 +2419,7 @@ function tq5Pre(b){if($('trf')&&$('trf').classList.contains('tle'))tlEst('man');
 document.addEventListener('click',async e=>{
   const sh=e.target.closest('[data-pdfsh]');if(sh){e.stopPropagation();pdfCompartir(sh.dataset.pdfsh);return}
   const rg=e.target.closest('[data-tq5reg]');if(rg){e.stopPropagation();const b=((TQ.conc||{}).soloBanco||[])[+rg.dataset.tq5reg];if(!b)return;
-    const k=b.monto<0?'gas':/inter[eé]s/i.test(b.desc)?'ing':/ach|transf/i.test(b.desc)&&b.monto<0?'gas':'pago';if(k==='ing')TRF.cat='Intereses bancarios';abrir('s:r:'+k);setTimeout(()=>tq5Pre(b),60);return}
+    const k=b.monto<0?'gas':/inter[eé]s/i.test(b.desc)?'ing':/ach|transf/i.test(b.desc)&&b.monto<0?'gas':'pago';if(k==='ing')TRF.pre='Intereses bancarios';abrir('s:r:'+k);setTimeout(()=>tq5Pre(b),60);return}
   const g=e.target.closest('[data-inf5]');if(g){e.stopPropagation();const m=g.dataset.mes||'';if(!m)return;const bs=document.querySelectorAll('[data-inf5]');setTimeout(()=>{const a=$('tiav');if(a)a.scrollIntoView({block:'center'})},60);bs.forEach(x=>x.disabled=true);fsay('');const st=infAvance(!!g.dataset.nuevo);const r=await llamar('infGenerar',m,!!g.dataset.nuevo);st();bs.forEach(x=>x.disabled=false);if(!r)return;if(!r.ok){fsay(r.msg,true);return}
     r.blob=b64Blob(r.b64,r.mt);r.burl=URL.createObjectURL(r.blob);delete r.b64;PDFC['inf:'+r.id]=r;if(INFL&&!INFL.informes.some(x=>x.id===r.id)){const h=new Date(),z=n=>String(n).padStart(2,'0');INFL.informes.unshift({id:r.id,mes:m,f:sF(h)+' '+h.getHours()+':'+z(h.getMinutes()),res:r.res})}toast('✅ '+r.msg);abrir('q:pdf:inf:'+r.id);return}
   const c=e.target.closest('[data-tesq5]');if(!c||c.disabled)return;e.stopPropagation();const t=($('tqCt')||{}).value||'',fi=t.trim()?null:CIE.f2;
@@ -3788,9 +3785,9 @@ function gaForm(){const h=trHoy();return`<div class="dcs ga4"><div class="trfm" 
    <label class="ga4f">${icn('l-camera')}<span>Factura o recibo</span><b id="gaF" class="az">Agregar</b><input id="trF" type="file" data-bonito="1" accept="image/*,application/pdf" aria-label="Factura o recibo, opcional"></label>
    <details><summary class="ga4f">${icn('l-plus')}<span>Pagado a y referencia</span><em>Opcional</em></summary><div class="ga4x">${fld('Pagado a','<input id="trA" maxlength="100" autocomplete="off">')}${fld('Referencia','<input id="trR" inputmode="numeric" autocomplete="off">')}</div></details></div>
   </div></div><div class="btns pie ga4p"><p class="msg" id="fm" role="status"></p><button class="primary" id="gaB" data-tesd="gas" disabled>Escribí el monto</button></div>`}
-function gaVer(){const f=$('trf'),b=$('gaB');if(!f||!b||f.dataset.t!=='gas')return;const v=i=>$(i).value.trim(),M=+v('trM').replace(/[^\d.]/g,'')||0,fd=trFecha(v('trD')),sel=f.querySelector('[data-gat][aria-pressed="true"]');
-  const p=v('trD').split('-'),fx=$('trF').files[0],dt=$('trR').closest('details');$('gaD').textContent=!fd?'Elegir':(v('trD')===trHoy()?'Hoy, ':'')+(+p[2])+' '+MESL[+p[1]-1].slice(0,3)+(v('trD')===trHoy()?'':' '+p[0]);
-  $('gaF').textContent=fx?'Agregada':'Agregar';$('gaF').className=fx?'ve':'az';if(v('trR')&&!dt.dataset.v){dt.dataset.v='1';dt.open=true}
+function gaLista(si){const v=i=>$(i).value.trim(),M=+v('trM').replace(/[^\d.]/g,'')||0,fd=trFecha(v('trD')),p=v('trD').split('-'),hoy=v('trD')===trHoy(),fx=$('trF').files[0],dt=$('trR').closest('details');
+  $('gaD').textContent=!fd?'Elegir':(hoy?'Hoy, ':'')+(+p[2])+' '+MESL[+p[1]-1].slice(0,3)+(hoy?'':' '+p[0]);$('gaF').textContent=fx?si:'Agregar';$('gaF').className=fx?'ve':'az';if(v('trR')&&!dt.dataset.v){dt.dataset.v='1';dt.open=true}return{v,M,fd}}
+function gaVer(){const f=$('trf'),b=$('gaB');if(!f||!b||f.dataset.t!=='gas')return;const{v,M,fd}=gaLista('Agregada'),sel=f.querySelector('[data-gat][aria-pressed="true"]');
   const falta=!(M>0)?'Escribí el monto':!sel?'Elegí en qué se gastó':v('trTg').length<3?'Escribí el tipo de gasto':v('trX').length<3?'Escribí la descripción':!fd?'Elegí la fecha':'';
   // Mientras guarda no se vuelve a habilitar, para no registrar el gasto dos veces.
   if($('fm').textContent==='Guardando…')return;b.disabled=!!falta;b.textContent=falta||'Registrar gasto de '+L(M)}
@@ -3801,6 +3798,28 @@ document.head.insertAdjacentHTML('beforeend','<style>.ga4 .trfm{gap:16px;padding
  +'.ga4c{display:flex;flex-wrap:wrap;gap:8px}.ga4c button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;min-height:44px;padding:0 14px;border:1.5px solid color-mix(in srgb,var(--mute) 40%,var(--card));border-radius:12px;font-size:14px;font-weight:600}.ga4c button[aria-pressed="true"]{border-color:var(--gd);background:color-mix(in srgb,var(--g) 14%,var(--card));color:var(--gd)}.ga4c button:focus-visible{outline:3px solid var(--b);outline-offset:2px}.ga4 .ga4o{margin-top:8px;width:100%}'
  +'.ga4l{border:1px solid var(--line);border-radius:14px;overflow:hidden}.ga4f{position:relative;display:flex;align-items:center;gap:12px;min-height:52px;padding:0 14px;font-size:15px;cursor:pointer;list-style:none}.ga4f::-webkit-details-marker{display:none}.ga4f+.ga4f,.ga4l details{border-top:1px solid var(--line)}.ga4f .icn{flex:none;width:20px;height:20px;margin:0;color:var(--bd)}.ga4f>span{flex:1}.ga4f b{font-weight:600}.ga4f b.az{color:var(--bd)}.ga4f b.ve{color:var(--gd)}.ga4f em{font-style:normal;font-size:13px;color:var(--mute)}.ga4 .ga4f input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;padding:0;border:0;opacity:0;cursor:pointer;font-size:16px}.ga4f:focus-within,summary.ga4f:focus-visible{outline:3px solid var(--b);outline-offset:-3px;border-radius:14px}.ga4x{display:grid;gap:12px;padding:2px 14px 14px}'
  +'.ga4p{display:block}.ga4p .msg{margin:0 0 8px;text-align:center}.ga4p .msg:empty{display:none}.ga4p #gaB{width:100%;min-height:50px}.ga4p #gaB:disabled{opacity:1;cursor:default;background:var(--line);color:var(--mute)}@media(max-width:350px){.ga4p #gaB{padding:12px 6px;font-size:14.5px}.ga4c button{padding:0 11px}.ga4f{gap:9px;padding:0 12px;font-size:14.5px}}</style>');
+
+// ===================== v3.05 · Registrar ingreso, con el mismo diseño de Registrar gasto =====================
+// Guarda lo mismo que antes (tesRegistrar 'ingreso'). Ni el tipo ni el socio vienen marcados: hay que elegirlos. TRF.pre = tipo que ya se sabe (viene del banco).
+const INN={'Intereses bancarios':'Intereses del banco','Financiamiento interno recibido':'Financ. interno','Otro ingreso':'Otro'},inSoc=()=>/Cuota de ingreso|Financiamiento/.test(TRF.cat);
+function inForm(){const h=trHoy();TRF.cat=TRF.pre||'';TRF.pre='';if(TRF.medio===OTRO)TRF.medio='Depósito en Chorotega';
+  const seg=(k,o)=>o.map(x=>`<button type="button" data-trs="${k}" data-val="${esc(x[0])}" aria-pressed="${TRF[k]===x[0]}">${esc(x[1])}</button>`).join('');
+  return`<div class="dcs ga4"><div class="trfm" id="trf" data-t="ingreso">
+  <label class="ga4m"><span>¿Cuánto entró?</span><span class="ga4n"><i aria-hidden="true">L</i><input id="trM" inputmode="decimal" autocomplete="off" placeholder="0.00"></span></label>
+  <div role="group" aria-labelledby="inT"><p class="trl" id="inT">¿De qué?</p><div class="ga4c">${seg('cat',(TES.ingresos||[]).map(x=>[x,INN[x]||x]))}</div></div>
+  <div data-sh="soc"${inSoc()?'':' hidden'}>${fld('Socio',`<select id="trS"><option value="">Elegí al socio</option>${(TES.socios||[]).map(s=>`<option value="${esc(s.pid)}">${esc(s.nombre)} · ${esc(s.pid)}</option>`).join('')}</select>`)}</div>
+  ${fld('Descripción','<input id="trX" maxlength="200" autocomplete="off" placeholder="De qué es este ingreso">')}
+  <div role="group" aria-labelledby="inM"><p class="trl" id="inM">¿Cómo entró?</p><div class="ga4c tr3">${seg('medio',TMED)}</div></div>
+  ${trQuien()}
+  <div class="ga4l"><label class="ga4f">${icn('l-calendar-event')}<span>Fecha</span><b id="gaD"></b><input id="trD" type="date" value="${h}" max="${h}" aria-label="Fecha del ingreso"></label>
+   <label class="ga4f">${icn('l-camera')}<span>Comprobante</span><b id="gaF" class="az">Agregar</b><input id="trF" type="file" data-bonito="1" accept="image/*,application/pdf" aria-label="Comprobante, opcional"></label>
+   <details><summary class="ga4f">${icn('l-plus')}<span>Referencia</span><em>Opcional</em></summary><div class="ga4x">${fld('Número de la transacción','<input id="trR" inputmode="numeric" autocomplete="off">')}</div></details></div>
+  </div></div><div class="btns pie ga4p"><p class="msg" id="fm" role="status"></p><button class="primary" id="gaB" data-tesr="ingreso" disabled>Escribí el monto</button></div>`}
+function inVer(cambio){const f=$('trf'),b=$('gaB');if(!f||!b||f.dataset.t!=='ingreso')return;const{v,M,fd}=gaLista('Agregado');if($('fm').textContent==='Guardando…')return;
+  if(cambio===true&&b.dataset.forzar){delete b.dataset.forzar;fsay('')}
+  const falta=!(M>0)?'Escribí el monto':!TRF.cat?'Elegí de qué es':inSoc()&&!v('trS')?'Elegí al socio':v('trX').length<3?'Escribí la descripción':!fd?'Elegí la fecha':'';
+  b.disabled=!!falta;if(!b.dataset.forzar)b.textContent=falta||'Registrar ingreso de '+L(M)}
+document.head.insertAdjacentHTML('beforeend','<style>.ga4 .trfm[data-t="ingreso"]{gap:14px}@media(max-width:385px){.trfm[data-t="ingreso"] .ga4c button{padding:0 9px}}.ga4c.tr3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.ga4c.tr3 button{justify-content:center;padding:0 6px}</style>');
 
 if(DPT)docPag();else if(TOK)cargar();else login('entrar');
 }

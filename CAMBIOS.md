@@ -2,6 +2,8 @@
 
 Antes iba dentro de index.html y se bajaba en cada teléfono.
 
+v3.05 · 25-12-2026 · Tesorería → Registrar ingreso (antes Otros ingresos): mismo diseño de Registrar gasto; el tipo y el socio ya no vienen marcados.
+
 v3.04 · 25-12-2026 · Tesorería → Registrar gasto: monto primero, tipo con un toque, lo opcional plegado y botón fijo que dice qué falta.
 
 v3.03 · 25-12-2026 · Mis créditos: el botón Actualizar vuelve a su lugar (el estilo se había borrado en la v2.80).
