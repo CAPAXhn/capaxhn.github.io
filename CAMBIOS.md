@@ -2,6 +2,8 @@
 
 Antes iba dentro de index.html y se bajaba en cada teléfono.
 
+v3.20 · 26-12-2026 · Computadora (solo app): Cobro con el caso al lado de la lista en Toca hoy, los créditos en columnas por etapa y las promesas en tres columnas. El teléfono queda igual.
+
 v3.19 · 26-12-2026 · Computadora (solo app): Comité → Por votar con los documentos, el visor y el voto en la misma pantalla; Mi cuenta en dos columnas con los últimos movimientos. El teléfono queda igual.
 
 v3.18 · 26-12-2026 · Computadora (desde 1024 px, solo app): menú a la izquierda, buscador y Registrar arriba, Resumen de Tesorería en dos columnas, Cartera con la ficha al lado y Comprobantes con la imagen junto a los datos. El teléfono queda igual.
