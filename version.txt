@@ -1,1 +1,1 @@
-app web v3.05
+app web v3.06

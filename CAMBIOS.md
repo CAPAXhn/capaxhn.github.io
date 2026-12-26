@@ -2,6 +2,8 @@
 
 Antes iba dentro de index.html y se bajaba en cada teléfono.
 
+v3.06 · 25-12-2026 · Tesorería: en Comprobantes se abre la imagen y el detalle de los confirmados y rechazados; en Caja cada movimiento muestra su comprobante (los adjuntados al registrar, con "Lectura comprobante" 1.0.97).
+
 v3.05 · 25-12-2026 · Tesorería → Registrar ingreso (antes Otros ingresos): mismo diseño de Registrar gasto; el tipo y el socio ya no vienen marcados.
 
 v3.04 · 25-12-2026 · Tesorería → Registrar gasto: monto primero, tipo con un toque, lo opcional plegado y botón fijo que dice qué falta.
