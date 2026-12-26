@@ -2,6 +2,8 @@
 
 Antes iba dentro de index.html y se bajaba en cada teléfono.
 
+v3.13.1 · 25-12-2026 · Depositar efectivo: al cambiar el comprobante se quitan la fecha y la referencia leídas del anterior (solo app).
+
 v3.13 · 25-12-2026 · Tesorería → Depositar efectivo: diseño nuevo (solo app). El total arriba, la lista por quién tiene la plata, y la app lee el comprobante, llena fecha y referencia y compara el monto con lo marcado.
 
 v3.12 · 25-12-2026 · Tesorería (con "Financiamiento" 1.1.02): Menú → Financiamiento interno (un socio le presta a CAPAX, con visto bueno de Presidencia, y pagarle la cuota por transferencia, a sus aportaciones o descontada de su préstamo); Cobros → persona → Ver gestiones; Menú → Mora perdonada.

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover, shrink-to-fit=no">
 <title>CAPAX</title>
-<!-- app web v3.13 · 25-12-2026 · Tesorería → Depositar efectivo: diseño nuevo; el total arriba, agrupado por quién tiene la plata, y la app compara el monto del comprobante con lo marcado. El historial de versiones está en CAMBIOS.md -->
+<!-- app web v3.13.1 · 25-12-2026 · Tesorería → Depositar efectivo: diseño nuevo; el total arriba, agrupado por quién tiene la plata, y la app compara el monto del comprobante con lo marcado. El historial de versiones está en CAMBIOS.md -->
 <base target="_top">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -4255,11 +4255,11 @@ function deVer(){const f=$('trf'),b=$('gaB');if(!f||f.dataset.t!=='dep'||!b)retu
   if(dif){const q=deSuma(D.m);a+=(q?`<button type="button" class="dpB" data-dpq="${q.map(e=>esc(e.id)).join(',')}">${q.length===1?`Marcar solo lo de ${esc(tesNom(deTxt(q[0])[0]))}, que coincide`:`Marcar los ${q.length} que suman ${L(D.m)}`}</button>`:'')+'<button type="button" class="lnk fiL" data-dpi>Está mal leído, el monto es el marcado</button>'}
   const e=$('dpA');if(e.dataset.h!==a){e.dataset.h=a;e.innerHTML=a}if($('fm').textContent==='Guardando…')return;
   const falta=!M.length?'Marcá lo que vas a depositar':!fx?'Agregá el comprobante':ley?'Leyendo el comprobante…':dif?'Revisá lo marcado':!fd?'Elegí la fecha':'';b.disabled=!!falta;if(falta)delete b.dataset.forzar;if(!b.dataset.forzar)b.textContent=falta||'Registrar depósito de '+L(s)}
-async function deLee(){const fx=$('trF').files[0],n=DEPO.n+1;if(!fx){DEPO={n,est:'ini'};deVer();return}DEPO={n,est:'ley'};deVer();let a=null,r=null;const viva=()=>DEPO.n===n&&$('trf')&&$('trf').dataset.t==='dep';
+async function deLee(){const fx=$('trF').files[0],n=DEPO.n+1,q0=$('trR'),d0=$('trD');if(q0.dataset.leida&&q0.value===q0.dataset.leida)q0.value='';if(d0.dataset.leida&&d0.value===d0.dataset.leida)d0.value=trHoy();delete q0.dataset.leida;delete d0.dataset.leida;if(!fx){DEPO={n,est:'ini'};deVer();return}DEPO={n,est:'ley'};deVer();let a=null,r=null;const viva=()=>DEPO.n===n&&$('trf')&&$('trf').dataset.t==='dep';
   try{a=await leerArchivo(fx)}catch(x){if(viva()){$('trF').value='';DEPO={n,est:'ini'};deVer();fsay(x.message,true)}return}
   try{r=await Promise.race([llamar('compLeer',a.b64,a.tipo,'tes'),new Promise(ok=>setTimeout(()=>ok(null),30000))])}catch(e){}if(!viva())return;
   const d=r&&r.ok&&!r.nada&&r.monto>0?r:null;DEPO={n,est:d?'ok':'no',m:d?d.monto:0,ya:!!(d&&d.ya),otro:!!(d&&d.dest&&/^(socio|otro)$/.test(d.dest.tipo||''))};
-  if(r&&r.ok){const q=$('trR'),fd=/^(\d{2})\/(\d{2})\/(\d{4})$/.exec(r.f||'');if(r.ref&&(!q.value||q.dataset.leida===q.value)){q.value=r.ref;q.dataset.leida=r.ref}if(fd){const iso=`${fd[3]}-${fd[2]}-${fd[1]}`;if(iso<=trHoy())$('trD').value=iso}}deVer()}
+  if(r&&r.ok){const q=$('trR'),fd=/^(\d{2})\/(\d{2})\/(\d{4})$/.exec(r.f||'');if(r.ref&&!q.value){q.value=r.ref;q.dataset.leida=r.ref}if(fd){const iso=`${fd[3]}-${fd[2]}-${fd[1]}`;if(iso<=trHoy()){$('trD').value=iso;$('trD').dataset.leida=iso}}}deVer()}
 document.addEventListener('change',e=>{const t=e.target;if(!t||!t.closest||!t.closest('#trf[data-t="dep"]'))return;const b=$('gaB');delete b.dataset.forzar;fsay('');if(t.id==='trF')deLee();else{if(t.classList.contains('trc'))DEPO.igual=false;deVer()}});
 document.addEventListener('input',e=>{const t=e.target;if(t&&t.id==='trR'&&t.closest('#trf[data-t="dep"]')){delete $('gaB').dataset.forzar;fsay('');deVer()}});
 document.addEventListener('click',e=>{const c=q=>e.target.closest&&e.target.closest(q);let b;if(b=c('[data-dpq]')){const l=b.dataset.dpq.split(',');document.querySelectorAll('#dC .trc').forEach(x=>x.checked=l.includes(x.value));deVer()}else if(c('[data-dpi]')){DEPO.igual=true;deVer()}});
