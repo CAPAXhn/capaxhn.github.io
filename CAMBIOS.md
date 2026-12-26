@@ -2,6 +2,8 @@
 
 Antes iba dentro de index.html y se bajaba en cada teléfono.
 
+v3.08 · 25-12-2026 · Tesorería (con "Control" 1.0.98): Menú → Pendientes; Caja muestra y busca en todos los meses; Cobros → persona → Perdonar mora, toda o una parte, o dar por saldada; Presidencia aprueba los perdones mayores.
+
 v3.07 · 25-12-2026 · Tesorería reordenada: Cartera pasa a la barra (Cobros, Préstamos, Aportaciones); Caja junta Movimientos, Comprobantes y Recibos, con el botón Cuadrar; se quitan los accesos repetidos del Resumen y el Menú queda más corto.
 
 v3.06 · 25-12-2026 · Tesorería: en Comprobantes se abre la imagen y el detalle de los confirmados y rechazados; en Caja cada movimiento muestra su comprobante (los adjuntados al registrar, con "Lectura comprobante" 1.0.97).
