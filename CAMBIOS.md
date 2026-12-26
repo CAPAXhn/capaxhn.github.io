@@ -2,6 +2,8 @@
 
 Antes iba dentro de index.html y se bajaba en cada teléfono.
 
+v3.18 · 26-12-2026 · Computadora (desde 1024 px, solo app): menú a la izquierda, buscador y Registrar arriba, Resumen de Tesorería en dos columnas, Cartera con la ficha al lado y Comprobantes con la imagen junto a los datos. El teléfono queda igual.
+
 v3.17 · 26-12-2026 · Cobro (con "Cobro" 1.1.05): sube el comprobante que le mandan y lo confirma Tesorería, detalle de cuotas vencidas para WhatsApp e historial de quienes se pusieron al día.
 
 v3.16 · 26-12-2026 · "Ver como" muestra también Cobro y los casos de cobro del Comité, solo lectura (con "Cobro" 1.1.04).
