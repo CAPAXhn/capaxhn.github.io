@@ -2,6 +2,8 @@
 
 Antes iba dentro de index.html y se bajaba en cada teléfono.
 
+v3.21 · 26-12-2026 · Computadora (solo app): Secretaría y Asistencia técnica. Resumen en dos columnas, y Sesiones, Padrón, Trámites, Usuarios y Reportes con la lista a un lado y la ficha al otro. Buscador y menú propios de cada cargo. El teléfono queda igual.
+
 v3.20 · 26-12-2026 · Computadora (solo app): Cobro con el caso al lado de la lista en Toca hoy, los créditos en columnas por etapa y las promesas en tres columnas. El teléfono queda igual.
 
 v3.19 · 26-12-2026 · Computadora (solo app): Comité → Por votar con los documentos, el visor y el voto en la misma pantalla; Mi cuenta en dos columnas con los últimos movimientos. El teléfono queda igual.
