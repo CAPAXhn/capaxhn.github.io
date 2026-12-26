@@ -2,6 +2,8 @@
 
 Antes iba dentro de index.html y se bajaba en cada teléfono.
 
+v3.14 · 25-12-2026 · Tesorería reordenada (solo app): el Menú queda en 7 opciones y tres grupos; Historial de créditos y Mora perdonada pasan a Cartera → Préstamos; "Otras salidas" ahora es Retiro de un socio.
+
 v3.13.1 · 25-12-2026 · Depositar efectivo: al cambiar el comprobante se quitan la fecha y la referencia leídas del anterior (solo app).
 
 v3.13 · 25-12-2026 · Tesorería → Depositar efectivo: diseño nuevo (solo app). El total arriba, la lista por quién tiene la plata, y la app lee el comprobante, llena fecha y referencia y compara el monto con lo marcado.
