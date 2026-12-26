@@ -2,6 +2,8 @@
 
 Antes iba dentro de index.html y se bajaba en cada teléfono.
 
+v3.11 · 25-12-2026 · Asistencia técnica (con "Decisiones" 1.1.01): Decisiones de la Junta. Reglas (tasa con prenda o mixta, tope de centavos, reserva mínima, monto y plazo máximos, créditos por aval, otro cobro a socios nuevos y metas) y casos (CR-019, Nimfa y Génesis, ahorro de L 100), con número de acta y visto bueno de Presidencia. La calculadora y el desembolso usan la tasa de la garantía.
+
 v3.10 · 25-12-2026 · Tesorería: lo retenido a un socio que era aval se aplica al crédito que la Junta declara incobrable, y se puede anotar un retiro en el que todo queda retenido (con "Control" 1.1.00): Registrar → Otras salidas → Lo retenido, con liquidación, acta, visto bueno de Presidencia y constancia en PDF.
 
 v3.09 · 25-12-2026 · Tesorería (con "Control" 1.0.99): Registrar → Otras salidas (retiro de aportaciones con descuento, retención por aval y visto bueno de Presidencia; abrir plazo fijo); Menú → Listas para Excel, Historial de cambios y Plazo fijo.
