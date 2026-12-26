@@ -2,6 +2,8 @@
 
 Antes iba dentro de index.html y se bajaba en cada teléfono.
 
+v3.16 · 26-12-2026 · "Ver como" muestra también Cobro y los casos de cobro del Comité, solo lectura (con "Cobro" 1.1.04).
+
 v3.15.1 · 25-12-2026 · Corrige que la app no abría con la sesión guardada a quien tiene cargo de Comité o Cobro.
 
 v3.15 · 25-12-2026 · Cobro (con "Cobro" 1.1.03): cargo nuevo que aplica el protocolo de cobro. Toca hoy, créditos por etapa, promesas, notas en PDF con prueba de entrega, casos que vota el Comité y que decide la Junta con acta, e informe mensual. Tesorería cumple las mismas reglas al anotar gestiones.

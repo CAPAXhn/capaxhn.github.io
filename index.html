@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover, shrink-to-fit=no">
 <title>CAPAX</title>
-<!-- app web v3.15.1 · 25-12-2026 · Cobro: cargo nuevo con el protocolo de cobro (qué toca hoy, notas, promesas) y casos para el Comité y la Junta -->
+<!-- app web v3.16 · 26-12-2026 · Cobro: cargo nuevo con el protocolo de cobro (qué toca hoy, notas, promesas) y casos para el Comité y la Junta -->
 <base target="_top">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1031,22 +1031,22 @@ var MODO=null;
 function modoLlamar(fn){
   if(fn==='miCuenta')return{ok:true,datos:D};
   if(fn==='comResumen')return MODO.com&&MODO.com.ok!==false?Object.assign({},MODO.com,{ok:true}):{ok:false,msg:(MODO.com&&MODO.com.msg)||'En este modo no hay datos del Comité.'};
-  if(fn==='cobResumen')return{ok:false,msg:'En este modo no hay datos de Cobro.'};
+  if(fn==='cobResumen')return MODO.cob&&MODO.cob.ok?MODO.cob:{ok:false,msg:'Cobro todavía no se puede ver desde aquí. Miralo en el teléfono de quien lleva Cobro.'};
   if(fn==='secResumen')return MODO.sec&&MODO.sec.ok!==false?Object.assign({},MODO.sec,{ok:true}):{ok:false,msg:'En este modo no hay datos de Secretaría.'};
   if(fn==='tesResumen')return MODO.tes&&MODO.tes.ok!==false?Object.assign({},MODO.tes,{ok:true}):{ok:false,msg:(MODO.tes&&MODO.tes.msg)||'En este modo no hay datos de Tesorería.'};
   if(/^(avisosLeer|usoApp|anotarError)$/.test(fn))return{ok:true};
-  if(MODO.tipo==='ver'&&/^(infoDoc|comDocs|comDoc|reciboVer|infLista|infVer|tesArchivo|secDoc)$/.test(fn))return undefined;
+  if(MODO.tipo==='ver'&&/^(infoDoc|comDocs|comDoc|reciboVer|infLista|infVer|tesArchivo|secDoc|cobDoc)$/.test(fn))return undefined;
   const m=MODO.tipo==='ver'?'Estás en “Ver como” (solo lectura): no se guarda nada.':'Estás en el simulador: no se guarda nada.';toast('👁 '+m);return{ok:false,msg:m}}
-function modoEntrar(tipo,nombre,o){if(!MODO)MODO={real:{D,COM,TES,TEC,SEC,vista,comT,tesT}};SEC=null;secT=0;MODO.tipo=tipo;MODO.nombre=nombre;MODO.com=o.com||null;MODO.tes=o.tes||null;MODO.sec=o.sec||null;
+function modoEntrar(tipo,nombre,o){if(!MODO)MODO={real:{D,COM,TES,TEC,SEC,COB,cobT,vista,comT,tesT}};SEC=null;cobP=null;MODO.cob=o.cob||null;COB=MODO.cob&&MODO.cob.ok?MODO.cob:null;cobT=Date.now();secT=0;MODO.tipo=tipo;MODO.nombre=nombre;MODO.com=o.com||null;MODO.tes=o.tes||null;MODO.sec=o.sec||null;
   D=o.D;SEC=MODO.sec&&MODO.sec.ok!==false?MODO.sec:null;secT=Date.now();COM=MODO.com&&MODO.com.ok!==false?MODO.com:null;TES=MODO.tes&&MODO.tes.ok!==false?MODO.tes:null;comT=tesT=Date.now();cerrar();vista=o.vista||'cuenta';pintar();try{window.scrollTo(0,0)}catch(e){}
   if(o.abrir)setTimeout(()=>abrir(o.abrir),60)}
-function modoSalir(){if(!MODO)return;const r=MODO.real;MODO=null;D=r.D;COM=r.COM;TES=r.TES;TEC=r.TEC;SEC=r.SEC;comT=r.comT;tesT=r.tesT;cerrar();vista='tec';pintar();toast('Volviste a Asistencia técnica.')}
+function modoSalir(){if(!MODO)return;const r=MODO.real;MODO=null;D=r.D;COM=r.COM;TES=r.TES;TEC=r.TEC;SEC=r.SEC;COB=r.COB;cobT=r.cobT;cobP=null;comT=r.comT;tesT=r.tesT;cerrar();vista='tec';pintar();toast('Volviste a Asistencia técnica.')}
 function modoBanner(){const v=MODO.tipo==='ver';return`<div class="modob${v?'':' sim'}"><span class="modoi" aria-hidden="true">${icn(v?'l-eye':'l-flask')}</span><span class="modot"><b>${v?'Viendo como ':'Simulación: '}${esc(MODO.nombre)}</b><small>${v?'Solo lectura · nada se guarda':'Datos inventados · no toca la base'}</small></span><button data-modo-salir>Salir</button></div>`}
 document.addEventListener('click',e=>{if(e.target.closest('[data-modo-salir]')){e.stopPropagation();modoSalir()}},true);
 async function verComo(pid,modo){if(MODO)return;toast('⏳ Cargando lo que ve…');const r=await llamar('tecVerComo',pid);if(!r)return;if(!r.ok){toast('⚠️ '+(r.msg||'No se pudo.'));return}
   const tieneC=r.com&&r.com.ok!==false,tieneT=r.tes&&r.tes.ok!==false,tieneS=r.sec&&r.sec.ok!==false;
-  const v=modo==='com'&&tieneC?'com':modo==='tes'&&tieneT?'tes':modo==='sec'&&tieneS?'sec':'cuenta',et=v==='com'?' · Comité':v==='tes'?' · Tesorería':v==='sec'?' · Secretaría':'';
-  modoEntrar('ver',String(r.nombre||pid).split(' ')[0]+et,{D:r.datos,com:r.com,tes:r.tes,sec:r.sec,vista:v});if(modo==='sec'&&!tieneS)toast('⚠️ '+(r.sec&&r.sec.msg||'No es de Secretaría.'));
+  const v=modo==='com'&&tieneC?'com':modo==='tes'&&tieneT?'tes':modo==='sec'&&tieneS?'sec':modo==='cob'&&r.cob&&r.cob.ok?'cob':'cuenta',et=v==='com'?' · Comité':v==='tes'?' · Tesorería':v==='sec'?' · Secretaría':v==='cob'?' · Cobro':'';
+  modoEntrar('ver',String(r.nombre||pid).split(' ')[0]+et,{D:r.datos,com:r.com,tes:r.tes,sec:r.sec,cob:r.cob,vista:v});if(modo==='sec'&&!tieneS)toast('⚠️ '+(r.sec&&r.sec.msg||'No es de Secretaría.'));
   if(modo==='com'&&!tieneC)toast('⚠️ '+(r.com&&r.com.msg||'No es del Comité.'));if(modo==='tes'&&!tieneT)toast('⚠️ '+(r.tes&&r.tes.msg||'No es de Tesorería.'))}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-vc]');if(!b)return;e.stopPropagation();const[p,m]=b.dataset.vc.split('|');verComo(p,m||'cuenta')},true);
 
@@ -1173,7 +1173,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-ter]
 function tecSheet2(k){
   if(k==='vc'){const U=(TEC.usuarios||[]).slice().sort((a,b)=>a.nombre.localeCompare(b.nombre));
     return['Ver como',`<p class="note" style="margin-top:0">Ves exactamente lo que ve esa persona (y sus cargos), sin poder guardar nada. Queda en Historial.</p>
-     <div class="tlist">${U.map(u=>{const cm=u.cargos.some(c=>/comit/i.test(c)),ts=u.cargos.some(c=>/tesor/i.test(c)),se=u.cargos.some(c=>/secretar/i.test(c));return`<div class="trow t9u"><span class="tt"><b>${esc(u.nombre)}</b><span>${esc(u.pid)}${u.cargos.length?' · '+esc(u.cargos.join(', ')):''}</span></span><span class="t9ub"><button class="ghost" data-vc="${esc(u.pid)}|cuenta">Cuenta</button>${cm?`<button class="ghost" data-vc="${esc(u.pid)}|com">Comité</button>`:''}${ts?`<button class="ghost" data-vc="${esc(u.pid)}|tes">Tesorería</button>`:''}${se?`<button class="ghost" data-vc="${esc(u.pid)}|sec">Secretaría</button>`:''}</span></div>`}).join('')}</div>`,'l-eye']}
+     <div class="tlist">${U.map(u=>{const cm=u.cargos.some(c=>/comit/i.test(c)),ts=u.cargos.some(c=>/tesor/i.test(c)),se=u.cargos.some(c=>/secretar/i.test(c));return`<div class="trow t9u"><span class="tt"><b>${esc(u.nombre)}</b><span>${esc(u.pid)}${u.cargos.length?' · '+esc(u.cargos.join(', ')):''}</span></span><span class="t9ub"><button class="ghost" data-vc="${esc(u.pid)}|cuenta">Cuenta</button>${cm?`<button class="ghost" data-vc="${esc(u.pid)}|com">Comité</button>`:''}${ts?`<button class="ghost" data-vc="${esc(u.pid)}|tes">Tesorería</button>`:''}${se?`<button class="ghost" data-vc="${esc(u.pid)}|sec">Secretaría</button>`:''}${u.cargos.includes('Cobro')?`<button class="ghost" data-vc="${esc(u.pid)}|cob">Cobro</button>`:''}</span></div>`}).join('')}</div>`,'l-eye']}
   if(k==='sim')return['Simulador',`<p class="note" style="margin-top:0">Corre en tu teléfono con datos inventados: no toca la base. Para salir tocá “Salir” en la franja de arriba.</p><div class="tlist">${Object.keys(SIM).map(x=>`<button class="trow" data-sim="${x}"><span class="tic2 tbl" aria-hidden="true">${icn(SIM[x].ic)}</span><span class="tt"><b>${esc(SIM[x].t)}</b><span>${esc(SIM[x].d)}</span></span><span class="chev" aria-hidden="true">›</span></button>`).join('')}</div>`,'l-flask'];
   if(k==='fix')return['Corregir datos',`<div class="t9s"><input id="tfq" type="search" placeholder="ID, nombre, correo o DNI" autocomplete="off" aria-label="Buscar persona o solicitud"><button class="primary" data-tfs>Buscar</button></div><div id="tfl"></div>
      <p class="t7g">Proponer corrección de Caja</p><div class="card c8t t9f">${fld('Movimiento de Caja','<input id="taid" placeholder="CJ-0279" autocapitalize="characters">')}${fld('Qué hacer','<select id="taac"><option value="corregir">Corregir el monto</option><option value="anular">Anularlo</option></select>')}${fld('Monto correcto (L)','<input id="tamo" inputmode="decimal">')}${fld('Motivo (obligatorio)','<input id="tamt" maxlength="300">')}
@@ -4289,7 +4289,7 @@ function cobAv(){return COB?COB.prox.filter(q=>q.falta):[]}
 function cobPend(){return cobHoy().length+(cobAv().length?1:0)}
 const kbT=d=>d>30?'trd':'tam',kbD=n=>n===1?'1 día':n+' días',kbC=s=>String(s||'').slice(0,5),kbIc={nota1:'l-file-text',nota2:'l-file-text',llamar:'l-phone',recordar:'l-brand-whatsapp',comite:'l-gavel',firma:'l-pencil'};
 // Horario del protocolo: lunes a sábado de 8 a 8, domingo de 9 a 1, nunca en feriado. Fuera de horario se puede anotar, pero no escribir ni llamar.
-function kbHora(){const d=new Date(),h=d.getHours()+d.getMinutes()/60,s=d.getDay()===0;if(COB&&COB.fer&&COB.hoy===trFecha(trHoy()).s)return{ok:false,t:'Hoy es feriado: no se cobra'};const a=s?9:8,b=s?13:20;return h>=a&&h<b?{ok:true,t:`Se puede cobrar hasta ${s?'la 1:00 p. m.':'las 8:00 p. m.'}`}:{ok:false,t:`Fuera de horario: ${s?'los domingos es de 9 a. m. a 1 p. m.':'es de 8 a. m. a 8 p. m.'}`}}
+function kbHora(){if(MODO)return{ok:false,t:'Solo lectura: no se escribe ni se llama'};const d=new Date(),h=d.getHours()+d.getMinutes()/60,s=d.getDay()===0;if(COB&&COB.fer&&COB.hoy===trFecha(trHoy()).s)return{ok:false,t:'Hoy es feriado: no se cobra'};const a=s?9:8,b=s?13:20;return h>=a&&h<b?{ok:true,t:`Se puede cobrar hasta ${s?'la 1:00 p. m.':'las 8:00 p. m.'}`}:{ok:false,t:`Fuera de horario: ${s?'los domingos es de 9 a. m. a 1 p. m.':'es de 8 a. m. a 8 p. m.'}`}}
 function kbRow(x,o){o=o||{};return`<button class="kbR" data-open="k:d:${esc(x.id)}" data-q="${esc(sinT(x.nombre+' '+x.id))}">${o.ic?`<i class="${o.c||''}" aria-hidden="true">${icn(o.ic)}</i>`:''}<span><b>${esc(o.t||x.nombre)}</b><small>${esc(o.s||'')}</small></span><em>${L(x.tot)}<small class="${o.g?'':kbT(x.dias)}">${kbD(x.dias)}</small></em></button>`}
 const kbCd=(t,n,h)=>`<section class="kbK"><h2>${t}${n?` <em>${n}</em>`:''}</h2>${h}</section>`;
 function vCob(){const H=cobHoy(),P=COB.l.filter(x=>x.pa),A=cobAv(),h=kbHora(),d=new Date(),n=H.length+(A.length?1:0);
