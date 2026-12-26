@@ -2,6 +2,8 @@
 
 Antes iba dentro de index.html y se bajaba en cada teléfono.
 
+v3.10 · 25-12-2026 · Tesorería: lo retenido a un socio que era aval se aplica al crédito que la Junta declara incobrable, y se puede anotar un retiro en el que todo queda retenido (con "Control" 1.1.00): Registrar → Otras salidas → Lo retenido, con liquidación, acta, visto bueno de Presidencia y constancia en PDF.
+
 v3.09 · 25-12-2026 · Tesorería (con "Control" 1.0.99): Registrar → Otras salidas (retiro de aportaciones con descuento, retención por aval y visto bueno de Presidencia; abrir plazo fijo); Menú → Listas para Excel, Historial de cambios y Plazo fijo.
 
 v3.08 · 25-12-2026 · Tesorería (con "Control" 1.0.98): Menú → Pendientes; Caja muestra y busca en todos los meses; Cobros → persona → Perdonar mora, toda o una parte, o dar por saldada; Presidencia aprueba los perdones mayores.
