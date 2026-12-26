@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover, shrink-to-fit=no">
 <title>CAPAX</title>
-<!-- app web v3.18 · 26-12-2026 · Cobro: subir el comprobante que mandan, qué cuotas debe e historial de quienes se pusieron al día -->
+<!-- app web v3.19 · 26-12-2026 · Cobro: subir el comprobante que mandan, qué cuotas debe e historial de quienes se pusieron al día -->
 <base target="_top">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -443,7 +443,7 @@ html.pc header .ib{min-height:44px;display:inline-flex;align-items:center;gap:6p
 html.pc header .ib .icn{width:20px!important;height:20px!important;margin:0;flex:none}html.pc header .campana{padding:0;width:46px;justify-content:center;flex:none;box-sizing:border-box}html.pc header{min-height:86px}html.pc .t6top{margin-top:0;padding-top:0}html.pc .v8f .v8a{padding-left:10px;padding-right:10px;border-radius:10px}
 html.pc .pct{display:block;flex:1 0 auto}html.pc .pct b{display:block;font:800 25px/1.2 Manrope,Inter,sans-serif;color:var(--gd)}html.pc .pct span{display:block;font-size:13.5px;color:var(--mute);white-space:nowrap}@media(max-width:1239px){html.pc .pct span i{display:none}}html.pc .pct span i{font-style:normal}
 html.pc.pch #vista>.pti{display:none}
-html.pc #vista{max-width:820px}html.pc[data-pc=tes] #vista,html.pc[data-pc=com] #vista,html.pc[data-pc=car] #vista{max-width:none}
+html.pc #vista{max-width:820px}html.pc[data-pc=tes] #vista,html.pc[data-pc=com] #vista,html.pc[data-pc=mio] #vista,html.pc[data-pc=car] #vista{max-width:none}
 html.pc .pcb{display:block;position:relative;flex:0 1 330px;min-width:0}html.pc .pcb label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;background:var(--card);border:1px solid var(--line);border-radius:12px}html.pc .pcb label:focus-within{outline:3px solid var(--b)}html.pc .pcb .icn{width:18px;height:18px;flex:none;margin:0;color:var(--mute)}html.pc .pcb input{border:0;outline:0;background:none;min-height:40px;padding:0;font-size:14.5px}
 .pcq{position:absolute;left:0;right:0;top:50px;z-index:8;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.2);padding:6px;max-height:60vh;overflow:auto}.pcq button{all:unset;box-sizing:border-box;display:flex;gap:10px;align-items:center;width:100%;min-height:48px;padding:6px 10px;border-radius:10px;cursor:pointer}.pcq button:hover,.pcq button:focus-visible{background:color-mix(in srgb,var(--b) 10%,var(--card))}.pcq span{flex:1}.pcq b{display:block;font-size:14.5px;line-height:1.3}.pcq small{font-size:13px;color:var(--mute)}.pcq p{margin:10px;font-size:14px;color:var(--mute)}
 html.pc .pcr{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;font-size:15px;white-space:nowrap}.pcr .icn{width:18px;height:18px;margin:0;color:inherit}
@@ -472,6 +472,17 @@ html.pc .crw:hover,html.pc .v8a:hover{background:color-mix(in srgb,var(--b) 6%,v
 .pcim{background:color-mix(in srgb,var(--ink) 9%,var(--bg));padding:14px;min-height:460px;text-align:center}.pcim img{display:block;max-width:100%;max-height:calc(100vh - 290px);margin:0 auto 12px;border-radius:8px}.pcim .ghost,.pcim .primary{display:inline-block;background:var(--card);color:var(--ink);text-decoration:none}
 .pcdt{background:var(--card);border:1px solid var(--line);padding:18px}.pcdt>.card{border:0;padding:0;margin:0}.pcdt h2{margin:0 0 4px;font-size:20px}.pcdt .btns{display:flex;margin-top:12px}.pcdt .btns>*{flex:1 1 130px;min-height:46px}.pcdt .msg:empty{display:none}
 @media(max-width:1279px){.pcc{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}.pccl{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}.pccl .pcci{width:auto;flex:1 1 220px;margin:0}}
+/* v3.19: Comité, documentos y ficha en la misma pantalla */
+.pcvt{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(360px,1fr);gap:16px;align-items:start}.pcvt.solo{grid-template-columns:minmax(0,620px)}.pcvl{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.pcvl .pcci{width:auto;flex:0 1 270px;margin:0}
+.pcvd{display:grid;grid-template-columns:215px minmax(0,1fr);gap:16px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}.pcvd h2{font-size:17px;margin:0 0 2px}.pcvd .cnt9{font-size:14px;font-weight:600}.pcvd h3{font:600 13px/1.35 Inter,sans-serif;color:var(--mute);margin:16px 0 4px}
+.pcrq{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;width:100%;min-height:46px;padding:4px 10px;border-radius:10px;font-size:14.5px;font-weight:600;line-height:1.25}.pcrq:hover{background:var(--bg)}.pcrq:focus-visible{outline:3px solid var(--b)}.pcrq[aria-pressed=true]{background:color-mix(in srgb,var(--b) 11%,var(--card));color:var(--bd)}.pcrq span{flex:1}.pcrq i{font-style:normal;font-size:12.5px;font-weight:600}.pcrq .icn{width:17px;height:17px;margin:0;flex:none}
+.pcdvw{background:color-mix(in srgb,var(--ink) 9%,var(--bg));border-radius:14px;padding:12px;min-height:480px;display:flex;flex-direction:column;gap:10px}.pcdvh{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:15px}.pcdvh>b{flex:1 1 100%}.pcdvh .ghost{background:var(--card);padding:8px 12px;font-size:14px;min-height:42px;text-decoration:none;color:var(--ink)}.pcdvh .ghost.on{border-color:var(--b);color:var(--bd)}.pcdv{margin:0;padding:0;background:none;min-height:360px;max-height:calc(100vh - 240px);overflow-y:auto;border-radius:8px}
+.pcvf{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}.pcvf>h2{margin:0;padding:18px 18px 0;font-size:21px}.pcvf .dcs.cf{padding:6px 18px 16px;overflow:visible}.pcvf .c73p{padding:12px 18px 16px;border-top:1px solid var(--line);display:grid;gap:8px}
+@media(max-width:1279px){.pcvd{grid-template-columns:1fr}.pcvt{grid-template-columns:minmax(0,1.2fr) minmax(330px,1fr)}.pcvn{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.pcvn>h2,.pcvn>.cnt9{grid-column:1/-1}}
+/* v3.19: Mi cuenta en dos columnas */
+.pcmi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch;margin-bottom:16px}.pcmi>.card{margin:0;display:flex;flex-direction:column;padding:20px 24px}.pcmi .btns{margin-top:auto;padding-top:16px}.pcmi .btns>*{flex:0 1 auto;min-width:150px}.pcap{background:color-mix(in srgb,var(--g) 11%,var(--card));border-color:color-mix(in srgb,var(--g) 32%,var(--card))}.pcap .big{color:var(--gd)}.pcap .ghost{background:var(--card)}
+.pcmb{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}.pcmb .card{margin:0 0 16px;padding:18px 20px}.pcmt{display:flex;align-items:center;gap:10px}.pcmt h2{flex:1;font-size:18px}.pcmt .lnk{min-height:44px;display:inline-flex;align-items:center}.pcmb .acc,.pcmb .acc.c4{grid-template-columns:repeat(3,1fr);margin:6px 0 0}.pccr{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:12px 0;font-size:14px;color:var(--mute)}.pccr+.pccr{border-top:1px solid var(--line)}.pccr:focus-visible{outline:3px solid var(--b)}.pccr b{display:block;font-size:20px;color:var(--ink)}.pccr>i{display:flex;gap:4px;margin:10px 0 8px}.pccr>i>i{flex:1;height:8px;border-radius:4px;background:var(--line)}.pccr>i>i.p{background:var(--g)}.pccr>i>i.v{background:var(--red)}
+html.pc[data-pc=mio] .hola{margin:0 0 10px}
 @media(prefers-color-scheme:dark){.pcd>summary{background:#1b2547;border-color:#2c3a66;color:#a9bfff}.pcu i{background:#173528;color:#3fd88b}html.pc .r79 .r7h{background:#13301f}}
 </style>
 </head>
@@ -628,7 +639,7 @@ let modoAnt=null;
 function pintar(){if(!D)return;pcAntes();pantalla=vista;if(vista!==USOV.v){USOV.v=vista;uso('pag:'+vista)}if(vista!=='cuenta')guarda();const lc=misCargos(),cg=lc.find(c=>c.v===vista||(c.v==='tec'&&TECV.includes(vista))||(c.v==='tes'&&TESV.includes(vista))||(c.v==='com'&&COMV.includes(vista))||(c.v==='sec'&&SECV.includes(vista))||(c.v==='cob'&&CBV.includes(vista))),mc=!!cg,an=modoAnt!==null&&modoAnt!==mc;modoAnt=mc;
   const ini=String(D.persona.nombre||'?').trim().charAt(0).toUpperCase();
   root.innerHTML=`<header${mc?' class="hcar"':lc.length?' class="hcta"':''}>${pcOn()?pcTitulo():''}<span class="brand"><img class="hlogo" src="${LOGO}" alt="CAPAX">${lc.length?`<button class="hpill h79" data-open="cargos" aria-label="${esc(mc?cg.n:'Mi cuenta')}. Cambiar de cuenta o cargo"><span>${esc(mc?({tec:'Asistencia',com:'Comité'})[cg.v]||cg.n:'Mi cuenta')}</span>${icn('l-chevron-down')}</button>`:''}</span><button class="ib" data-open="ayuda" aria-label="Ayuda">${icn('l-help-circle')}${lc.length?'':'Ayuda'}</button>${D.avisos?(()=>{const n=D.avisos.filter(a=>a.nuevo).length;return`<button class="ib campana" data-open="avisos" aria-label="Avisos${n?': '+n+' sin leer':''}">${icn('l-bell')}${n?`<em>${n>9?'9+':n}</em>`:''}</button>`})():''}<button class="av" data-open="menu" aria-label="Menú">${esc(ini)}</button></header><main class="${mc?'mcargo':''}${an?' vin':''}">${MODO?modoBanner():''}
-   <div id="vista">${CBV.includes(vista)?(COB?(vista==='cob'?vCob():vPag(vista)):'<div class="spin">Cargando…</div>'):SECV.includes(vista)?(SEC?(vista==='sec'?vSec():vPag(vista)):'<div class="spin">Cargando…</div>'):COMV.includes(vista)?(COM?(vista==='com'?vCom():vPag(vista)):'<div class="spin">Cargando…</div>'):vista==='tes'?(TES?vTes():'<div class="spin">Cargando…</div>'):TESV.includes(vista)?(TES?vPag(vista):'<div class="spin">Cargando…</div>'):vista==='tec'?(TEC?vTec():'<div class="spin">Cargando…</div>'):vista==='cuenta'?vCuenta():vPag(vista)}</div>${pcOn()?pcVacio():''}</main>${barra()}`;
+   <div id="vista">${CBV.includes(vista)?(COB?(vista==='cob'?vCob():vPag(vista)):'<div class="spin">Cargando…</div>'):SECV.includes(vista)?(SEC?(vista==='sec'?vSec():vPag(vista)):'<div class="spin">Cargando…</div>'):COMV.includes(vista)?(COM?(vista==='com'?vCom():vPag(vista)):'<div class="spin">Cargando…</div>'):vista==='tes'?(TES?vTes():'<div class="spin">Cargando…</div>'):TESV.includes(vista)?(TES?vPag(vista):'<div class="spin">Cargando…</div>'):vista==='tec'?(TEC?vTec():'<div class="spin">Cargando…</div>'):vista==='cuenta'?(pcOn()?pcCuenta():vCuenta()):vPag(vista)}</div>${pcOn()?pcVacio():''}</main>${barra()}`;
   if(TECV.includes(vista))cargarTec(!!TEC);if(TESV.includes(vista))cargarTes(!!TES);if(COMV.includes(vista))cargarCom(!!COM);if(SECV.includes(vista))cargarSec(!!SEC);if(CBV.includes(vista))cargarCob(!!COB);if(vista==='edc')docEscala();if(vista==='cuenta'){rsPre();ntPre()}}
 const TECV=['tec','t:u','t:r','t:b'];
 const CBV=['cob','k:c','k:r','k:m'];let COB=null,cobT=0,cobP=null;
@@ -827,15 +838,15 @@ function precargaDocs(){pdfLib().catch(()=>{});const ds=(D.infoCapax||[]).filter
   setTimeout(sig,250)}
 function verDoc(url,tit){DOC=DOCS[url]||(DOCS[url]={url:url,tit:tit||'Documento'});abrir('doc')}
 function pdfLib(){if(window.pdfjsLib)return Promise.resolve(window.pdfjsLib);if(!pdfLib.p)pdfLib.p=new Promise((ok,no)=>{const s=document.createElement('script');s.src=PDFJS+'pdf.min.js';s.onload=()=>{try{window.pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS+'pdf.worker.min.js';ok(window.pdfjsLib)}catch(e){no(e)}};s.onerror=()=>{pdfLib.p=null;no(new Error('pdf.js'))};document.head.appendChild(s)});return pdfLib.p}
-async function cargarDoc(){const d=DOC,el=$('pdfv');if(!d||!el)return;const sigue=()=>DOC===d&&dlg.open&&document.body.contains(el),nada=t=>{if(sigue()){el.innerHTML=`<p class="empty">${esc(t)}</p>`;const m=$('docN');if(m)m.textContent=''}};
+async function cargarDoc(){const d=DOC,el=$('pdfv');if(!d||!el)return;const sigue=()=>DOC===d&&(dlg.open||pcVe(el))&&document.body.contains(el),nada=t=>{if(sigue()){el.innerHTML=`<p class="empty">${esc(t)}</p>`;const m=$('docN');if(m)m.textContent=''}};
   const lib=pdfLib().catch(()=>null);
   if(d.p)await d.p;
   await deTelefono(d);if(!sigue())return;
   if(!d.bytes){if(!d.q)d.q=deServidor(d,false).finally(()=>{d.q=null});const r=await d.q;if(!sigue())return;if(!r)return nada('No se pudo traer el documento. Revisá tu conexión y probá de nuevo.');if(!r.ok)return nada(r.msg||'No se pudo abrir el documento.')}
-  else if(d.local&&!d.rev){d.rev=true;deServidor(d,true).then(r=>{if(r&&r.ok&&!r.igual){idbPut(d);if(DOC===d&&dlg.open&&$('pdfv'))dibujar(d,pdfLib().catch(()=>null))}})}
+  else if(d.local&&!d.rev){d.rev=true;deServidor(d,true).then(r=>{if(r&&r.ok&&!r.igual){idbPut(d);if(DOC===d&&(dlg.open||pcVe($('pdfv')))&&$('pdfv'))dibujar(d,pdfLib().catch(()=>null))}})}
   if(!d.fn)idbPut(d);const b=$('bDesc');if(b)b.hidden=false;
   await dibujar(d,lib)}
-async function dibujar(d,lib){const el=$('pdfv');if(!el)return;const g=d.gen=(d.gen||0)+1;const sigue=()=>DOC===d&&d.gen===g&&dlg.open&&document.body.contains(el),nada=t=>{if(sigue()){el.innerHTML=`<p class="empty">${esc(t)}</p>`}};
+async function dibujar(d,lib){const el=$('pdfv');if(!el)return;const g=d.gen=(d.gen||0)+1;const sigue=()=>DOC===d&&d.gen===g&&(dlg.open||pcVe(el))&&document.body.contains(el),nada=t=>{if(sigue()){el.innerHTML=`<p class="empty">${esc(t)}</p>`}};
   const P=await lib;if(!sigue())return;if(!P)return nada('No se pudo mostrar aquí. Tocá Descargar PDF para verlo.');
   try{const pdf=await P.getDocument({data:d.bytes.slice()}).promise;if(!sigue())return;d.pags=pdf.numPages===1?'1 página':pdf.numPages+' páginas';const m=$('docN');if(m)m.textContent=d.pags;
     const w=Math.max(200,el.clientWidth-20),dpr=Math.min(2.5,window.devicePixelRatio||1);let pri=true;
@@ -1444,7 +1455,7 @@ const COMV=['com','c:v','c:s','c:h'];let COM=null,comT=0,comP=null;const CQ={f:'
 function esCom(){return !!(D&&(D.roles||[]).some(x=>/comit/i.test(x)))}
 function traerCom(){if(comP)return comP;comP=deLote('com','comResumen').then(r=>{comP=null;if(r&&r.ok){COM=r;comT=r.rapido?0:Date.now();const n=(r.entrada&&r.entrada.nuevas)||[];if(n.length)toast(`📥 Entró${n.length>1?'aron '+n.length+' solicitudes':' '+n[0].id+' · '+n[0].nombre} por el formulario`)}return r},()=>{comP=null;return null});return comP}
 async function cargarCom(hay){if(hay&&Date.now()-comT<60000)return;const r=await traerCom();comPinta(!hay,r)}
-function comPinta(err,r){const el=$('vista');if(!el||!COMV.includes(vista))return;if(r&&!r.ok){if(err)el.innerHTML=`<div class="spin">${esc(r.msg||'')}</div>`;return}if(!COM)return;el.innerHTML=vista==='com'?vCom():vPag(vista)}
+function comPinta(err,r){const el=$('vista');if(!el||!COMV.includes(vista))return;if(r&&!r.ok){if(err)el.innerHTML=`<div class="spin">${esc(r.msg||'')}</div>`;return}if(!COM)return;if(pcOn())pcRefresca();el.innerHTML=vista==='com'?vCom():vPag(vista)}
 const comX=id=>COM?(COM.abiertas||[]).find(x=>x.id===id):null;
 const comPor=()=>COM?(COM.abiertas||[]).filter(x=>x.puedo&&!x.mio):[];
 function comPend(){return comPor().length+comCobPor().length}
@@ -1546,7 +1557,7 @@ function comMenu(){const row=(at,n,t,d,der)=>`<button class="mrow mcr" ${at}><sp
    <div class="t7c"><p class="t7h">Comité</p>${row('data-v="c:h"','l-history','Historial',R?`Las últimas ${R} resueltas`:'Aprobadas, desaprobadas y cerradas')}${row('data-open="c:mi"','l-users-group','Miembros y reglas',`${(COM.miembros||[]).length} miembros · ${COM.dias} días hábiles para votar`)}</div>
    <p class="t7g t7m">Cuenta</p><div class="t7p">${row('data-v="cuenta"','l-home','Volver a Mi cuenta')}${row('data-open="ayuda"','l-help-circle','Ayuda')}${row('data-open="menu"','l-menu-2','Menú general','Ajustes, actualizar datos y cerrar sesión')}</div>`}
 function comSheet(k){if(!COM)return null;
-  if(k==='v')return['Por votar',comPorVotar()];
+  if(k==='v')return['Por votar',pcOn()?pcVotar():comPorVotar()];
   if(k==='s')return['Solicitudes',comSols()];
   if(k==='h')return['Historial',comHist()];
   if(k==='menu')return['Comité de Crédito',comMenu(),'l-gavel'];
@@ -4475,7 +4486,7 @@ function pcCar(){return['s:k','s:kp','s:ka']}
 function pcEs(){return dlg.open&&dlg.classList.contains('pcdk')}
 function pcFija(k){return pcOn()&&pcCar().includes(vista)&&/^q:(per|cp|sp):/.test(k||'')}
 // Ficha fija a la derecha: la misma ventana de siempre, pero sin tapar la lista.
-function pcPrep(k,push){if(!pcOn()||!dlg.open)return;const fija=pcFija(k),es=pcEs();
+function pcPrep(k,push){if(k==='doc')pcDocSuelta();if(!pcOn()||!dlg.open)return;const fija=pcFija(k),es=pcEs();
   if(es&&!fija){dlg.classList.remove('pcdk');dlg.removeAttribute('open');stack=[]}
   else if(!es&&fija&&push&&!stack.length){pcSt().ig++;dlg.close();soltar()}}
 function pcMuestra(k){dlg.classList.add('pcdk');pcSt().k=k;try{dlg.show()}catch(e){dlg.setAttribute('open','')}}
@@ -4483,10 +4494,10 @@ function pcMarca(){let e=$('pcSel');if(pcEs())pcSt().k=DK;if(!e){e=document.crea
   e.textContent=pcEs()?`html.pc #vista [data-open="${String(DK).replace(/["\\<]/g,'')}"]{background:color-mix(in srgb,var(--b) 11%,var(--card))}`:''}
 function pcCierra(){if(dlg.classList.contains('pcdk')){dlg.classList.remove('pcdk');pcSt().k='';const e=$('pcSel');if(e)e.textContent=''}}
 // Al cerrar una ventana que se abrió desde la ficha, la ficha vuelve.
-function pcVuelve(){const k=pcSt().k;if(!k||dlg.open||!pcFija(k)||!TES)return;stack=[];abrir(k)}
+function pcVuelve(){if(document.querySelector('.pcdv.suelto'))pcDocPinta();const k=pcSt().k;if(!k||dlg.open||!pcFija(k)||!TES)return;stack=[];abrir(k)}
 function pcRe(){if(pcEs()&&/^q:per:/.test(DK)){const r=sheet(DK);if(r)$('dC').innerHTML=r[1]}}
 function pcAntes(){const on=pcOn(),h=document.documentElement;h.classList.toggle('pc',on);if(!on){if(pcEs())cerrar();pcSt().k='';delete h.dataset.pc;h.classList.remove('pch');return}
-  h.dataset.pc=pcCar().includes(vista)?'car':TESV.includes(vista)?'tes':COMV.includes(vista)?'com':'';if(pcSt().v!==vista){pcSt().v=vista;if(pcEs())cerrar();pcSt().k=''}h.classList.toggle('pch',!!pcNombre())}
+  h.dataset.pc=pcCar().includes(vista)?'car':TESV.includes(vista)?'tes':vista==='c:v'?'com':vista==='cuenta'?'mio':'';if(pcSt().v!==vista){pcSt().v=vista;if(pcEs())cerrar();pcSt().k=''}h.classList.toggle('pch',!!pcNombre())}
 function pcCargo(){return TESV.includes(vista)?'tes':COMV.includes(vista)?'com':SECV.includes(vista)?'sec':CBV.includes(vista)?'cob':TECV.includes(vista)?'tec':''}
 // [vista o ventana, ícono, texto, número]. Con '>' adelante abre una ventana.
 function pcMenu(){const c=pcCargo(),n=(x,f)=>x?f():0;
@@ -4543,6 +4554,37 @@ document.addEventListener('dragover',e=>{if(pcOn()&&e.dataTransfer&&[...e.dataTr
 document.addEventListener('drop',e=>{if(!pcOn()||!e.dataTransfer||!e.dataTransfer.files.length||(e.target.closest&&e.target.closest('input[type=file]')))return;e.preventDefault();pcReg(pcArch(e.dataTransfer))});
 // Al ensanchar o angostar la ventana se cambia de diseño sin perder dónde estaba.
 if(window.matchMedia){const m=matchMedia('(min-width:1024px)');if(m.addEventListener)m.addEventListener('change',()=>{if(D)pintar()})}
+// ===================== v3.19 · Computadora: Comité (Por votar) y Mi cuenta =====================
+function pcVe(el){return !!(el&&pcOn()&&el.closest('#vista'))}
+// El visor de la pantalla y el de la ventana usan el mismo id: mientras hay una ventana de documento, el de la pantalla lo suelta.
+function pcDocSuelta(){const e=document.querySelector('#vista .pcdv');if(e){e.removeAttribute('id');e.classList.add('suelto')}}
+function pcVotSel(){const A=(COM&&COM.abiertas)||[],l=comPor().concat(A.filter(x=>x.mio),A.filter(x=>!x.puedo));return{l,x:l.find(y=>y.id===pcSt().s)||l[0]}}
+function pcReqs(x){const q=x.req;return q?[['Titular',x.nombre,q.t||[]]].concat(q.conAval&&q.avalId?[['Aval',x.avalNom,q.a||[]]]:[]):[]}
+function pcReqSel(x){const G=pcReqs(x),T=G.flatMap(g=>g[2].map(i=>({q:g[0],nom:g[1],i})));return T.find(t=>x.id+'|'+t.q+'|'+t.i.k===pcSt().r)||T.find(t=>(t.i.arch||[]).length)||T[0]}
+function pcVotar(){const S=pcVotSel(),x=S.x;if(!x)return comPorVotar();pcSt().s=x.id;const id=esc(x.id),mk=y=>!y.puedo?'No votás en esta':y.mio?'Ya votaste':'Falta tu voto';
+  const tira=S.l.length>1?`<div class="pcvl">${S.l.map(y=>`<button class="pcci" data-pcs="${esc(y.id)}" aria-pressed="${y===x}"><span><span>${esc(y.nombre)}</span><span>${L(y.monto)}</span></span><small${y.puedo&&!y.mio?' class="a"':''}>${esc(y.id)} · ${mk(y)}</small></button>`).join('')}</div>`:'';
+  const f=`<section class="pcvf" aria-label="Solicitud y voto"><h2>${esc(x.nombre)}</h2>${x.req?comFicha(x).replace(rqHtml(x),''):comFicha(x)}</section>`;
+  if(!x.req)return comCobCard()+tira+`<div class="pcvt solo">${f}</div>`;
+  const[ok,n]=rqCuenta(x.req),sel=pcReqSel(x),q=x.req;setTimeout(pcDocPinta,0);
+  const it=(g,i)=>{const o=rqOk(i.est),mal=/^(Ilegible|No corresponde)$/.test(i.est);return`<button class="pcrq" data-pcr="${esc(x.id+'|'+g+'|'+i.k)}" aria-pressed="${!!sel&&sel.q===g&&sel.i===i}"><span>${esc(i.k==='Ubicación'?'Croquis de la casa':/^Recibo/.test(i.k)?'Recibo público':i.k)}</span>${o?`<span class="tgrn" style="flex:none" role="img" aria-label="${esc(i.est)}">${icn('l-check')}</span>`:`<i class="${mal?'trd':'tam'}">${mal?esc(i.est):'Falta'}</i>`}</button>`};
+  return comCobCard()+tira+`<div class="pcvt"><section class="pcvd" aria-label="Documentos"><div class="pcvn"><h2>Documentos</h2><span class="cnt9 ${ok<n?'tam':'tgrn'}">${ok<n?`${ok} de ${n}`:`Completos: ${n} de ${n}`}</span>${pcReqs(x).map(g=>`<div><h3>${esc(tesNom(g[1]))}, ${g[0]==='Aval'?'aval':'solicitante'}</h3>${g[2].map(i=>it(g[0],i)).join('')}<button class="pcrq" data-open="c:rg:${id}|${g[0]}"><span class="meta">${g[0]==='Aval'&&!q.firma&&q.acepta!=='si'?(q.acepta==='no'?'No aceptó ser aval':'Falta que acepte ser aval'):'Contacto y quién los sube'}</span><span style="flex:none" aria-hidden="true">›</span></button></div>`).join('')}${q.conAval&&!q.avalId?'<p class="note trd">Falta registrar el aval en la solicitud.</p>':''}</div>
+   <div class="pcdvw" id="pcDw"></div></section>${f}</div>`}
+function pcDocPinta(){const w=$('pcDw'),x=pcVotSel().x;if(!w||!x||!x.req)return;const s=pcReqSel(x);if(!s){w.innerHTML='<p class="empty">Esta solicitud no pide documentos.</p>';return}
+  const i=s.i,A=i.arch||[],kk=x.id+'|'+s.q+'|'+i.k,n=pcSt().rk===kk?Math.min(pcSt().rn||0,Math.max(0,A.length-1)):0;pcSt().rk=kk;pcSt().rn=n;
+  const mapa=i.k==='Ubicación'&&/^https:\/\/maps\.google\.com\//.test(i.det||'')?i.det.split(' · ')[0]:'';
+  w.innerHTML=`<div class="pcdvh"><b>${esc(i.k==='Ubicación'?'Croquis de la casa':i.k)} de ${esc(tesNom(s.nom))}</b>${A.length>1?A.map((a,j)=>`<button class="ghost${j===n?' on':''}" data-pcn="${j}" aria-pressed="${j===n}">Archivo ${j+1}</button>`).join(''):''}${mapa?`<a class="ghost" href="${esc(mapa)}" target="_blank" rel="noopener">Ver en el mapa</a>`:''}${i.n_?`<button class="ghost" data-open="c:rq:${esc(kk)}">Revisar</button>`:''}</div>${A.length?'<div class="pdfv pcdv" id="pdfv" aria-live="polite"><p class="spin">Abriendo el documento…</p></div>':`<p class="empty">${i.n_?(mapa?'Mandó el punto en el mapa, sin foto del croquis.':'No tiene archivo para mostrar aquí. Tocá Revisar.'):'Todavía no lo han subido.'}</p>`}`;
+  if(A.length&&!(dlg.open&&DK==='doc')){const url='rq:'+x.id+':'+A[n];DOC=DOCS[url]||(DOCS[url]={url:url,tit:s.q+' · '+i.n+(A.length>1?' '+(n+1):''),fn:'comReqArchivo',args:[x.id,A[n]]});cargarDoc()}else if(A.length)pcDocSuelta()}
+document.addEventListener('click',e=>{if(!pcOn())return;const c=k=>e.target.closest('['+k+']');let b;
+  if(b=c('data-pcs')){pcSt().s=b.dataset.pcs;pcSt().r='';comPinta(false,COM);window.scrollTo(0,0)}
+  else if(b=c('data-pcr')){pcSt().r=b.dataset.pcr;document.querySelectorAll('[data-pcr]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));pcDocPinta()}
+  else if(b=c('data-pcn')){pcSt().rn=+b.dataset.pcn;pcDocPinta()}});
+// ---- Mi cuenta: usa las mismas piezas de Inicio, acomodadas en dos columnas
+function pcCuenta(){const t=document.createElement('template');t.innerHTML=vCuenta();const T=t.content,saca=q=>{const e=T.querySelector(q);if(!e)return'';e.remove();return e.outerHTML},hola=saca('.hola'),hero=saca('.hero')||saca('section.card'),tiles=saca('.tiles'),acc=saca('.acc');saca('.sec');
+  const a=D.aport,{cs,qs}=proximo(),btn=(c,at,x)=>`<button class="${c}" ${at}>${x}</button>`;let der;
+  if(D.socio&&qs.length)der=`<section class="card pcap"><span class="meta">Tus aportaciones</span><b class="big">${L(a.neto)}</b><span>${esc(a.est)}</span><div class="btns">${btn('ghost','data-open="comp:apor"','Pagar aportación')}${btn('ghost','data-v="apor"','Ver mis aportes')}</div></section>`;
+  else der=`<section class="card"><span class="meta">Tus créditos</span><b class="big">${L(sum(cs,c=>c.saldo))}</b><span>${cs.length?'Te falta de capital':D.creditos.length?'Todos pagados':'No tenés créditos'}</span><div class="btns">${D.creditos.length?btn('ghost','data-v="creds"','Ver mis créditos'):''}${btn('ghost','data-open="calc"','Calcular un préstamo')}</div></section>`;
+  const cr=cs.length?`<section class="card"><h2>${cs.length>1?'Tus créditos':'Tu crédito'}</h2>${cs.map(c=>{const pg=c.cuotas.filter(q=>q.est==='Pagada').length;return`<button class="pccr" data-open="cr:${esc(c.id)}">${esc(c.id)} · te falta de capital<b>${L(c.saldo)}</b><i aria-hidden="true">${c.cuotas.map(q=>`<i class="${q.est==='Pagada'?'p':q.est==='Vencida'?'v':''}"></i>`).join('')}</i>${pg} de ${c.cuotas.length} cuotas pagadas</button>`}).join('')}</section>`:'';
+  return`${hola}<div class="pcmi">${hero}${der}</div>${t.innerHTML}<div class="pcmb"><section class="card"><div class="pcmt"><h2>Últimos movimientos</h2><button class="lnk" data-open="movs">Ver todos</button></div>${movsLista('todo',6)}</section><div>${cr}<section class="card"><h2>Accesos</h2>${acc}</section></div></div>`}
 }
 </script>
 
