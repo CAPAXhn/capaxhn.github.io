@@ -2,6 +2,8 @@
 
 Antes iba dentro de index.html y se bajaba en cada teléfono.
 
+v3.15.1 · 25-12-2026 · Corrige que la app no abría con la sesión guardada a quien tiene cargo de Comité o Cobro.
+
 v3.15 · 25-12-2026 · Cobro (con "Cobro" 1.1.03): cargo nuevo que aplica el protocolo de cobro. Toca hoy, créditos por etapa, promesas, notas en PDF con prueba de entrega, casos que vota el Comité y que decide la Junta con acta, e informe mensual. Tesorería cumple las mismas reglas al anotar gestiones.
 
 v3.14 · 25-12-2026 · Tesorería reordenada (solo app): el Menú queda en 7 opciones y tres grupos; Historial de créditos y Mora perdonada pasan a Cartera → Préstamos; "Otras salidas" ahora es Retiro de un socio.

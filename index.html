@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover, shrink-to-fit=no">
 <title>CAPAX</title>
-<!-- app web v3.15 · 25-12-2026 · Cobro: cargo nuevo con el protocolo de cobro (qué toca hoy, notas, promesas) y casos para el Comité y la Junta -->
+<!-- app web v3.15.1 · 25-12-2026 · Cobro: cargo nuevo con el protocolo de cobro (qué toca hoy, notas, promesas) y casos para el Comité y la Junta -->
 <base target="_top">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -4282,7 +4282,10 @@ function traerCob(){if(cobP)return cobP;cobP=deLote('cob','cobResumen').then(r=>
 async function cargarCob(hay){if(hay&&Date.now()-cobT<60000)return;const r=await traerCob();cobPinta(!hay,r)}
 function cobPinta(err,r){const el=$('vista');if(!el||!CBV.includes(vista))return;if(r&&!r.ok){if(err)el.innerHTML=`<div class="spin">${esc(r.msg||'')}</div>`;return}if(!COB)return;const f=document.activeElement;if(f&&f.id==='kbQ'&&f.value)return;el.innerHTML=vista==='cob'?vCob():vPag(vista)}
 async function cobRef(){cobT=0;const r=await traerCob();if(r&&r.ok)cobPinta(false,r);return r}
-const cobX=id=>COB?(COB.l||[]).find(x=>x.id===id):null,cobHoy=()=>COB?COB.l.filter(x=>x.x).sort((a,b)=>a.x.p-b.x.p||b.dias-a.dias):[],cobAv=()=>COB?COB.prox.filter(q=>q.falta):[];
+// Estas van como function y no como const: la app las usa al abrir con los datos guardados, antes de llegar a este bloque.
+function cobX(id){return COB?(COB.l||[]).find(x=>x.id===id):null}
+function cobHoy(){return COB?COB.l.filter(x=>x.x).sort((a,b)=>a.x.p-b.x.p||b.dias-a.dias):[]}
+function cobAv(){return COB?COB.prox.filter(q=>q.falta):[]}
 function cobPend(){return cobHoy().length+(cobAv().length?1:0)}
 const kbT=d=>d>30?'trd':'tam',kbD=n=>n===1?'1 día':n+' días',kbC=s=>String(s||'').slice(0,5),kbIc={nota1:'l-file-text',nota2:'l-file-text',llamar:'l-phone',recordar:'l-brand-whatsapp',comite:'l-gavel',firma:'l-pencil'};
 // Horario del protocolo: lunes a sábado de 8 a 8, domingo de 9 a 1, nunca en feriado. Fuera de horario se puede anotar, pero no escribir ni llamar.
@@ -4346,7 +4349,8 @@ function kbTodas(){const l=COB.l.flatMap(x=>x.ges.map(g=>({g,n:x.nombre}))).sort
 function kbProt(){const p=COB.par,f=(t,a,s,d)=>`<div class="kbR"><span><b>${t}</b><small>${d}</small></span><em class="kbY">${a}${s?`<small>${s}</small>`:''}</em></div>`;return['Protocolo',`<div class="kb"><p class="kbS">Días de atraso desde los que toca cada paso. No se salta ninguno.</p><section class="kbK"><div class="kbR kbQ"><span></span><em>Afiliados<small>Socios</small></em></div>${f('Recordatorio','Día '+p.rec,'Día '+p.rec,'Por WhatsApp')}${f('Llamada','Día '+p.llA,'Día '+p.llS,'Acordar monto y fecha')}${f('Primera nota','Día '+p.n1A,'Día '+p.n1S,`Con ${p.pz} días para pagar`)}${f('Segunda nota','Día '+p.n2A,'Día '+p.n2S,'Con copia al aval y otros '+p.pz+' días')}${f('Comité','Al vencer','Día '+p.coS,'Arreglo, liquidación o vía judicial')}</section>
    <section class="kbK kbM kbJ"><p><b>Promesas:</b> con monto y fecha, hasta ${p.pr} días, y una sola prórroga.</p><p><b>Aval:</b> se le cobra desde los ${p.aval} días.</p><p><b>Familiares y trabajo:</b> solo recado, sin mencionar la deuda.</p><p><b>Horario:</b> lunes a sábado de 8 a. m. a 8 p. m. y domingo de 9 a. m. a 1 p. m. No se cobra en feriados.</p><p><b>Dinero:</b> nunca se recibe. Va a la cuenta de CAPAX.</p></section></div>`,'l-circle-check']}
 // ---- Comité: votar un caso
-const comCob=()=>((COM&&COM.cob)||{}).l||[],comCobPor=()=>comCob().filter(x=>x.com.puedo&&(!x.com.mio||x.com.mio!==x.com.clave));
+function comCob(){return((COM&&COM.cob)||{}).l||[]}
+function comCobPor(){return comCob().filter(x=>x.com.puedo&&(!x.com.mio||x.com.mio!==x.com.clave))}
 function comCobCard(){const l=comCob();return l.length?'<div class="kb kbCo">'+kbCd('Casos de cobro',comCobPor().length||'',l.map(x=>`<button class="kbR" data-open="k:v:${esc(x.caso.id)}"><i class="${x.com.puedo&&!x.com.mio?'trd':'kbz'}" aria-hidden="true">${icn('l-gavel')}</i><span><b>${esc(x.nombre)}</b><small>${x.caso.est==='Junta'?'Espera a la Junta':x.com.mio&&x.com.mio===x.com.clave?'Ya votaste, faltan los demás':x.com.puedo?'Falta tu voto':'No votás: es tuyo o sos el aval'}</small></span><em>${L(x.tot)}<small class="trd">${kbD(x.dias)}</small></em></button>`).join(''))+'</div>':''}
 const kbPr=[['arreglo','Arreglo de pago'],['liquidacion','Liquidación'],['judicial','Vía judicial']];
 function kbVoto(id){const x=comCob().find(y=>y.caso.id===id);if(!x)return['Caso de cobro','<p class="empty">Ese caso ya fue resuelto.</p>','l-gavel'];const c=x.com,a=c.act;if(KV.id!==id)Object.assign(KV,{id,q:'',n:'2',p1:'',cada:'quincena',com:'',otra:false});const pue=c.puedo&&!(c.mio&&c.mio===c.clave&&!KV.otra),prop=pue&&(!a||KV.otra);setTimeout(kbVeV,0);
