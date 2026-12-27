@@ -2,6 +2,8 @@
 
 Antes iba dentro de index.html y se bajaba en cada teléfono.
 
+v3.23 · 27-12-2026 · Campanita nueva (con "Avisos" 1.1.08): Por hacer junta tu cuenta y todos tus cargos, y cada pendiente se quita solo al hacerlo; Novedades trae lo que ya pasó. El número rojo cuenta lo que falta hacer. Un recordatorio al teléfono a los 2 días. Los cargos sin notificaciones ven cómo activarlas. En computadora se abre al lado de la campanita.
+
 v3.22 · 26-12-2026 · Presidencia (con "Presidencia" 1.1.06): apartado propio con Resumen, Por aprobar con historial, Por firmar, Sesiones y Menú, en teléfono y computadora. Sin la firma de Presidencia en el contrato no se desembolsa. La Vicepresidencia decide solo en su ausencia o si el asunto es suyo. Convoca directo mientras no haya Secretaría.
 
 v3.21 · 26-12-2026 · Computadora (solo app): Secretaría y Asistencia técnica. Resumen en dos columnas, y Sesiones, Padrón, Trámites, Usuarios y Reportes con la lista a un lado y la ficha al otro. Buscador y menú propios de cada cargo. El teléfono queda igual.
