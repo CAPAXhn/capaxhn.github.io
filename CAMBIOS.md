@@ -2,6 +2,8 @@
 
 Antes iba dentro de index.html y se bajaba en cada teléfono.
 
+v3.26 · 28-12-2026 · Me transfirieron (con "Lectura comprobante" 1.1.11): el socio que recibe la plata sube él mismo las transferencias que le hicieron, varias a la vez. La app propone de quién es cada pago, él revisa y Tesorería aprueba. Después le sale por depositar, como antes.
+
 v3.25.1 · 28-12-2026 · Soy aval se veía encimado desde la v3.24 (un estilo con el mismo nombre). Si falla al activar notificaciones en Brave, dice qué encender.
 
 v3.25 · 28-12-2026 · Presidencia (con "Cartera Presidencia" 1.1.10): Cartera y clientes, solo para ver. Préstamos con los atrasados primero, todos los clientes con buscador, y la ficha con cuotas, datos y documentos. También la ve la Vicepresidencia y queda en el historial quién abrió cada ficha.
