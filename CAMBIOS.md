@@ -2,6 +2,8 @@
 
 Antes iba dentro de index.html y se bajaba en cada teléfono.
 
+v3.25.1 · 28-12-2026 · Soy aval se veía encimado desde la v3.24 (un estilo con el mismo nombre). Si falla al activar notificaciones en Brave, dice qué encender.
+
 v3.25 · 28-12-2026 · Presidencia (con "Cartera Presidencia" 1.1.10): Cartera y clientes, solo para ver. Préstamos con los atrasados primero, todos los clientes con buscador, y la ficha con cuotas, datos y documentos. También la ve la Vicepresidencia y queda en el historial quién abrió cada ficha.
 
 v3.24 · 28-12-2026 · Que nadie se quede sin avisos (con "Avisos" 1.1.09): ventana al entrar al cargo para activar las notificaciones, una vez al día hasta activarlas; correo de la mañana a quien lleva un cargo y no las tiene; en Usuarios se ve quién falta.
