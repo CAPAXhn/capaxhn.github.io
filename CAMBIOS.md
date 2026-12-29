@@ -2,6 +2,8 @@
 
 Antes iba dentro de index.html y se bajaba en cada teléfono.
 
+v3.27 · 29-12-2026 · Informes por período (con "Informes" 1.1.12): se toca el año, un semestre, trimestre, bimestre o mes y sale el informe, con Ingresos, Gastos, Mes a mes y Balance plegados y un solo botón para el PDF. El PDF usa las mismas cuentas de la pantalla.
+
 v3.26 · 28-12-2026 · Me transfirieron (con "Lectura comprobante" 1.1.11): el socio que recibe la plata sube él mismo las transferencias que le hicieron, varias a la vez. La app propone de quién es cada pago, él revisa y Tesorería aprueba. Después le sale por depositar, como antes.
 
 v3.25.1 · 28-12-2026 · Soy aval se veía encimado desde la v3.24 (un estilo con el mismo nombre). Si falla al activar notificaciones en Brave, dice qué encender.
