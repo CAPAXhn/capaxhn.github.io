@@ -2,6 +2,8 @@
 
 Antes iba dentro de index.html y se bajaba en cada teléfono.
 
+v3.28 · 30-12-2026 · Subir comprobantes en Tesorería (con "Lectura comprobante" 1.1.13): hasta 15 a la vez, solo lo que entró a Chorotega. La app lee cada uno, con su descripción, dice a dónde va y se registran juntos con un botón. Un comprobante se puede repartir en varias cosas. Lo que recibió un socio va por Pago de crédito o Aportación.
+
 v3.27 · 29-12-2026 · Informes por período (con "Informes" 1.1.12): se toca el año, un semestre, trimestre, bimestre o mes y sale el informe, con Ingresos, Gastos, Mes a mes y Balance plegados y un solo botón para el PDF. El PDF usa las mismas cuentas de la pantalla.
 
 v3.26 · 28-12-2026 · Me transfirieron (con "Lectura comprobante" 1.1.11): el socio que recibe la plata sube él mismo las transferencias que le hicieron, varias a la vez. La app propone de quién es cada pago, él revisa y Tesorería aprueba. Después le sale por depositar, como antes.
